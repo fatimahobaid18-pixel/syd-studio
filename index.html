@@ -409,21 +409,21 @@
 
               <div class="form-footer">
                 <span class="form-note mono-label" id="formStatusNote">Typically replies within 24–48 hours ♥</span>
-                <button type="submit" class="btn btn-primary">
-                  <span>Send Inquiry</span>
+                <button type="submit" class="btn btn-primary" id="submitInquiryBtn">
+                  <span id="submitBtnText">Send Inquiry</span>
                   <span class="btn-arrow" aria-hidden="true">↗</span>
                 </button>
               </div>
             </form>
 
             <div class="form-success" id="formSuccess" hidden>
-              <span class="success-badge mono-label">♥ INQUIRY READY</span>
+              <span class="success-badge mono-label" id="successBadge">♥ MESSAGE SENT</span>
               <h3>Thank you, <span id="successName">friend</span>!</h3>
-              <p>
-                Your note for <strong id="successService">your project</strong> is ready. Open it in your email app below or send another inquiry anytime.
+              <p id="successMessage">
+                Your inquiry for <strong id="successService">your project</strong> has been sent straight to Fatimah's inbox. Expect a reply within 24–48 hours!
               </p>
               <div class="form-success-actions">
-                <a href="#" class="btn btn-primary" id="mailtoLaunchBtn">Open in Email Client ↗</a>
+                <a href="#" class="btn btn-primary" id="mailtoLaunchBtn" hidden>Open in Email Client ↗</a>
                 <button type="button" class="btn btn-outline" id="resetFormBtn">Send Another</button>
               </div>
             </div>

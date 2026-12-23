@@ -1172,9 +1172,11 @@
     const form = $("#inquiryForm");
     const success = $("#formSuccess");
     const statusNote = $("#formStatusNote");
+    const submitBtn = $("#submitInquiryBtn");
+    const submitBtnText = $("#submitBtnText");
     if (!form || !success) return;
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("#clientName").value.trim();
       const email = $("#clientEmail").value.trim();
@@ -1189,18 +1191,67 @@
         return;
       }
 
-      const subject = encodeURIComponent(`Portfolio Inquiry — ${service} (${name})`);
+      const subject = encodeURIComponent(`Syd Studio Inquiry — ${service} (${name})`);
       const body = encodeURIComponent(
-        `Hi Fatimah,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${service}\n\nProject Idea:\n${brief}\n`
+        `Hi Fatimah,\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Vision:\n${brief}\n`
       );
+      const mailtoHref = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      const mailtoBtn = $("#mailtoLaunchBtn");
+      if (mailtoBtn) mailtoBtn.href = mailtoHref;
 
-      $("#successName").textContent = name;
-      $("#successService").textContent = service;
-      $("#mailtoLaunchBtn").href = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = "Sending...";
+      if (statusNote) {
+        statusNote.textContent = "Sending your inquiry to Syd Studio...";
+        statusNote.style.color = "";
+      }
 
-      form.hidden = true;
-      success.hidden = false;
-      showToast("Commission inquiry ready 🌸");
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DATA.profile.email)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            service,
+            message: brief,
+            _subject: `New Syd Studio Inquiry — ${service} (${name})`,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.success === "false") {
+          throw new Error(result.message || "Email delivery failed");
+        }
+
+        $("#successBadge").textContent = "♥ MESSAGE SENT";
+        $("#successName").textContent = name;
+        $("#successMessage").innerHTML = `Your inquiry for <strong>${service}</strong> has been sent straight to Fatimah's inbox. Expect a reply within 24–48 hours!`;
+        if (mailtoBtn) mailtoBtn.hidden = true;
+
+        form.hidden = true;
+        success.hidden = false;
+        showToast("Inquiry sent to Syd Studio! 🌸");
+      } catch {
+        // Graceful fallback to email client if offline or blocked
+        $("#successBadge").textContent = "✿ ALMOST THERE";
+        $("#successName").textContent = name;
+        $("#successMessage").innerHTML = `Couldn't send directly right now—click below to send your <strong>${service}</strong> inquiry straight from your email app.`;
+        if (mailtoBtn) mailtoBtn.hidden = false;
+
+        form.hidden = true;
+        success.hidden = false;
+        showToast("Ready to send via your email app ✿");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = "Send Inquiry";
+      }
     });
 
     $("#resetFormBtn")?.addEventListener("click", () => {
@@ -1208,7 +1259,7 @@
       form.hidden = false;
       success.hidden = true;
       if (statusNote) {
-        statusNote.textContent = "Typically replies within 24–48 hours 🌸";
+        statusNote.textContent = "Typically replies within 24–48 hours ♥";
         statusNote.style.color = "";
       }
     });
