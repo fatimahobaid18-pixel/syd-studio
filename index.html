@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blossom">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syd Studio — Fatimah Syedah | Graphic Design, Illustration & AI Video</title>
+  <meta name="description" content="Syd Studio by Fatimah Syedah — Graphic Design, Illustration, Brand Identity & Branding, Visual Content Creation, and AI Video Creation." />
+
+  <!-- Lilita One (Hero) + Fredoka SemiBold (Headings) + DM Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Lilita+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Dreamy Animated Bubblegum Sakura Background Layer -->
+  <div class="sakura-bg-layer" aria-hidden="true">
+    <div class="sakura-bg-image"></div>
+    <div class="sakura-bg-veil"></div>
+    <!-- Soft floating bubblegum shapes -->
+    <div class="float-shape shape-1"></div>
+    <div class="float-shape shape-2"></div>
+    <div class="float-shape shape-3"></div>
+  </div>
+
+  <!-- Interactive Cherry Blossom Petals & Floating Dots Canvas (Top-Right Origin) -->
+  <canvas id="sakuraCanvas" class="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cute Roaming Animated GIF Companions -->
+  <div class="roaming-stage" id="roamingStage" aria-hidden="false">
+    <button type="button" class="roaming-pet pet-bunny" id="petBunny" aria-label="Say hi to Mochi the sakura bunny">
+      <span class="pet-bubble" id="bunnyBubble">hi! welcome to Syd Studio 🌸</span>
+      <img src="./assets/sakura-bunny.gif" alt="Cute hopping sakura bunny GIF" class="pet-gif" />
+    </button>
+
+    <button type="button" class="roaming-pet pet-cat" id="petCat" aria-label="Say hi to Peach the studio kitty">
+      <span class="pet-bubble" id="catBubble">let's make it real! 🎀</span>
+      <img src="./assets/sakura-cat.gif" alt="Cute trotting peach kitty GIF" class="pet-gif" />
+    </button>
+
+    <button type="button" class="roaming-pet pet-cloud" id="petCloud" aria-label="Say hi to Kumo the floating cloud">
+      <span class="pet-bubble" id="cloudBubble">dreamy vibes ✨</span>
+      <img src="./assets/sakura-cloud.gif" alt="Cute floating pastel cloud GIF" class="pet-gif" />
+    </button>
+  </div>
+
+  <!-- Scroll Progress Ribbon -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Syd Studio by Fatimah Syedah Home">
+        <span class="brand-monogram" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12C9.5 8.5 5 7 3.5 9.5C2 12 4.5 15.5 8.5 14C10 13.4 11.2 12.8 12 12Z" fill="currentColor" opacity="0.9"/>
+            <path d="M12 12C14.5 8.5 19 7 20.5 9.5C22 12 19.5 15.5 15.5 14C14 13.4 12.8 12.8 12 12Z" fill="currentColor" opacity="0.9"/>
+            <path d="M12 12.5L9 19.5M12 12.5L15 19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Syd Studio</span>
+          <span class="brand-sub">Fatimah Syedah</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#ai-cinema" class="nav-link">Videos</a>
+        <a href="#about" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-toggle" id="fxToggle" type="button" aria-pressed="true" title="Toggle falling cherry blossoms & roaming GIF companions">
+          <span aria-hidden="true">🌸</span>
+          <span id="fxLabel">Bloom On</span>
+        </button>
+
+        <button class="pill-toggle" id="themeToggle" type="button" aria-label="Switch between Cocoa Brown and Bubblegum Cream theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="themeLabel">Cocoa</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Let's Talk</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#work" class="mobile-nav-link"><span>01</span>Selected Work</a>
+        <a href="#ai-cinema" class="mobile-nav-link"><span>02</span>AI Video Studio</a>
+        <a href="#about" class="mobile-nav-link"><span>03</span>Services &amp; About</a>
+        <a href="#contact" class="mobile-nav-link"><span>04</span>Let's Work Together</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <span class="mono-label">Syd Studio · Fatimah Syedah</span>
+        <button type="button" class="btn btn-outline btn-sm" id="mobilePlayReel">Watch AI Showreel ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO SECTION — imade8. (Clean, Spacious, Headline-First Focal Point) -->
+    <section class="hero">
+      <div class="container hero-centered">
+        <!-- Subtle Floating Decorative Accents (Bow, Sparkles, Hearts) -->
+        <div class="hero-deco deco-sparkle-tl" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <path d="M18 2L21.2 14.8L34 18L21.2 21.2L18 34L14.8 21.2L2 18L14.8 14.8L18 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="hero-deco deco-bow-tr" aria-hidden="true">
+          <svg width="46" height="38" viewBox="0 0 48 40" fill="none">
+            <path d="M24 18C18 10 8 7 5 13C2 19 8 26 16 23C19.5 21.7 22 20 24 18Z" fill="currentColor" opacity="0.92"/>
+            <path d="M24 18C30 10 40 7 43 13C46 19 40 26 32 23C28.5 21.7 26 20 24 18Z" fill="currentColor" opacity="0.92"/>
+            <path d="M24 19L17 34M24 19L31 34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="24" cy="18.5" r="4" fill="#FFF5F9" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="hero-deco deco-heart-bl" aria-hidden="true">
+          <svg width="26" height="24" viewBox="0 0 28 26" fill="none">
+            <path d="M14 24.5C14 24.5 2 17.2 2 8.8C2 4.8 5.1 2 8.7 2C11.1 2 13 3.4 14 5.2C15 3.4 16.9 2 19.3 2C22.9 2 26 4.8 26 8.8C26 17.2 14 24.5 14 24.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="hero-deco deco-sparkle-br" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18 2L21.2 14.8L34 18L21.2 21.2L18 34L14.8 21.2L2 18L14.8 14.8L18 2Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="availability-pill reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="mono-label">Syd Studio · Fatimah Syedah · Available for Projects</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Got a vision?<br />
+          <span class="hero-highlight">Let's make it real<span class="accent-period">.</span></span>
+        </h1>
+
+        <p class="hero-lead reveal">
+          I turn ideas into things you can see, feel and remember. From graphic design, illustration and brand identity to eye-catching visuals and AI-powered video creation, I'm all about bringing creative visions to life with imagination, intention and a little extra flair.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#work" class="btn btn-primary btn-lg">
+            <span>Explore My Work</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#contact" class="btn btn-outline btn-lg">
+            <span>Let's Work Together</span>
+            <span aria-hidden="true">♥</span>
+          </a>
+        </div>
+
+        <!-- 5 Core Services Showcase Pills -->
+        <div class="hero-services reveal" aria-label="Services offered">
+          <span class="service-pill"><span class="pill-charm" aria-hidden="true">✦</span>Graphic Design</span>
+          <span class="service-pill"><span class="pill-charm" aria-hidden="true">♥</span>Illustration</span>
+          <span class="service-pill"><span class="pill-charm" aria-hidden="true">✿</span>Brand Identity &amp; Branding</span>
+          <span class="service-pill"><span class="pill-charm" aria-hidden="true">✦</span>Visual Content Creation</span>
+          <span class="service-pill is-highlight" id="openShowreelBtn" role="button" tabindex="0">
+            <span class="pill-charm" aria-hidden="true">▶</span>AI Video Creation
+          </span>
+        </div>
+      </div>
+
+      <!-- Kinetic Bubblegum Services Ribbon -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>GRAPHIC DESIGN</span><span class="sep">✦</span>
+          <span>ILLUSTRATION</span><span class="sep">♥</span>
+          <span>BRAND IDENTITY &amp; BRANDING</span><span class="sep">✿</span>
+          <span>VISUAL CONTENT CREATION</span><span class="sep">✦</span>
+          <span>AI VIDEO CREATION</span><span class="sep">♥</span>
+          <span>SYD STUDIO</span><span class="sep">✿</span>
+          <span>GRAPHIC DESIGN</span><span class="sep">✦</span>
+          <span>ILLUSTRATION</span><span class="sep">♥</span>
+          <span>BRAND IDENTITY &amp; BRANDING</span><span class="sep">✿</span>
+          <span>VISUAL CONTENT CREATION</span><span class="sep">✦</span>
+          <span>AI VIDEO CREATION</span><span class="sep">♥</span>
+          <span>SYD STUDIO</span><span class="sep">✿</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK SECTION -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <span class="section-index mono-label">✦ 01 / PORTFOLIO</span>
+            <h2 class="section-title">Selected <span class="serif-italic">Work</span></h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by discipline" id="projectFilters">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI VIDEO STUDIO SECTION -->
+    <section class="section section-cinema" id="ai-cinema">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-title-group">
+            <span class="section-index mono-label">♥ 02 / VIDEO EDITING &amp; AI REELS</span>
+            <h2 class="section-title">Video Editing &amp; <span class="serif-italic">AI Reels</span></h2>
+          </div>
+          <p class="section-aside">
+            From hands-on Adobe Premiere Pro video editing and motion keyframing to imaginative AI-powered reels, YouTube Shorts, and visual stories.
+          </p>
+        </div>
+
+        <div class="director-deck reveal">
+          <!-- Interactive Video Monitor -->
+          <div class="monitor-column">
+            <div class="monitor-shell">
+              <div class="monitor-top-bar">
+                <div class="monitor-status">
+                  <span class="rec-dot" id="monitorLiveDot"></span>
+                  <span class="mono-label" id="monitorCode">REEL 01 / 02</span>
+                </div>
+                <span class="mono-label" id="monitorSpecs">9:16 VERTICAL · YOUTUBE SHORT</span>
+                <button type="button" class="monitor-expand-btn mono-label" id="monitorFullscreenBtn" aria-label="Open fullscreen cinema player">
+                  FULLSCREEN ↗
+                </button>
+              </div>
+
+              <div class="monitor-viewport" id="monitorViewport">
+                <img
+                  id="monitorImage"
+                  src="./assets/poster-competition.jpg"
+                  alt="Video reel frame"
+                  class="monitor-img is-playing"
+                />
+                <video id="monitorVideo" class="monitor-video" muted loop playsinline hidden></video>
+                <div class="monitor-letterbox top" aria-hidden="true"></div>
+                <div class="monitor-letterbox bottom" aria-hidden="true"></div>
+              </div>
+
+              <div class="monitor-controls">
+                <button type="button" class="ctrl-play-btn" id="monitorPlayToggle" aria-label="Pause reel playback">
+                  <span id="monitorPlayIcon">❚❚</span>
+                </button>
+
+                <div class="monitor-timeline-wrap">
+                  <div class="monitor-timeline" id="monitorTimeline" role="slider" aria-label="Reel timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="monitor-timeline-fill" id="monitorProgressFill"></div>
+                    <div class="monitor-timeline-thumb" id="monitorProgressThumb"></div>
+                  </div>
+                  <div class="monitor-time-row mono-label">
+                    <span id="monitorCurrentTime">00:00</span>
+                    <span id="monitorCurrentTitle">TRUE BEAUTY</span>
+                    <span id="monitorDuration">00:59</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Reel Direction Notes -->
+            <div class="reel-breakdown" id="reelBreakdown">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Reel Playlist Sidebar -->
+          <aside class="reel-playlist" aria-label="AI Video Reels">
+            <div class="playlist-header">
+              <span class="mono-label">DIRECTED REELS</span>
+              <span class="mono-label">SELECT TO PLAY ✿</span>
+            </div>
+            <div class="playlist-items" id="reelPlaylist">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="pipeline-card">
+              <span class="mono-label">✦ VIDEO &amp; EDITING WORKFLOW</span>
+              <p>Story Concept → Visuals / AI Clips → Premiere Pro Keyframing, Transitions &amp; Pacing → Sound Design &amp; HD Export.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & 5 SERVICES SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-editorial glass-card reveal">
+            <span class="section-index mono-label">✿ 03 / ABOUT SYD STUDIO</span>
+            <h2 class="section-title">
+              Imagination, intention &amp; a little <span class="serif-italic">extra flair</span>.
+            </h2>
+
+            <div class="about-body">
+              <p>
+                Hi! I'm <strong>Fatimah Syedah</strong>, the creative behind <strong>Syd Studio</strong>—a graphic designer, illustrator, visual creator, and AI video artist turning bold ideas into things people see, feel, and remember.
+              </p>
+              <p>
+                From playful-yet-polished brand identities and bespoke illustrations to scroll-stopping visual content and AI-powered videos, I combine thoughtful design craft with fresh storytelling energy.
+              </p>
+            </div>
+
+            <div class="tools-block">
+              <span class="mono-label">TOOLS &amp; CREATIVE STACK</span>
+              <div class="tools-tags">
+                <span>Adobe Illustrator</span>
+                <span>Photoshop</span>
+                <span>InDesign</span>
+                <span>Premiere Pro</span>
+                <span>After Effects</span>
+                <span>Figma</span>
+                <span>Procreate</span>
+                <span>Runway Gen</span>
+                <span>Google Veo</span>
+                <span>Midjourney</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-disciplines glass-card reveal">
+            <div class="disciplines-header">
+              <span class="mono-label">SERVICES</span>
+              <span class="mono-label">05 SPECIALTIES ♥</span>
+            </div>
+            <div class="accordion" id="disciplinesAccordion">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & COMMISSIONS SECTION -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-intro reveal">
+            <span class="section-index mono-label">♥ 04 / LET'S WORK TOGETHER</span>
+            <h2 class="contact-headline">
+              Ready to bring your vision to <span class="serif-italic">life</span>?
+            </h2>
+            <p class="contact-desc">
+              Whether you need a fresh brand identity, custom illustration, visual content, or an AI-powered video—let's collaborate and make something unforgettable.
+            </p>
+
+            <div class="direct-contact-card">
+              <span class="mono-label">DIRECT EMAIL</span>
+              <div class="email-row">
+                <a href="mailto:sydxstudio@gmail.com" class="direct-email" id="directEmailLink">sydxstudio@gmail.com</a>
+                <button type="button" class="copy-btn mono-label" id="copyEmailBtn">Copy</button>
+              </div>
+            </div>
+
+            <div class="socials-block">
+              <span class="mono-label">FIND ME ONLINE</span>
+              <div class="socials-links" id="socialLinks">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Commission Inquiry Form -->
+          <div class="contact-form-wrap reveal">
+            <form class="inquiry-form" id="inquiryForm" novalidate>
+              <div class="form-group">
+                <span class="form-label mono-label">WHICH SERVICE ARE YOU LOOKING FOR?</span>
+                <div class="chip-group" id="serviceChips" role="group" aria-label="Select service">
+                  <button type="button" class="chip is-selected" data-value="Graphic Design">Graphic Design</button>
+                  <button type="button" class="chip" data-value="Illustration">Illustration</button>
+                  <button type="button" class="chip" data-value="Brand Identity & Branding">Brand Identity &amp; Branding</button>
+                  <button type="button" class="chip" data-value="Visual Content Creation">Visual Content Creation</button>
+                  <button type="button" class="chip" data-value="AI Video Creation">AI Video Creation</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName" class="form-label mono-label">YOUR NAME</label>
+                  <input type="text" id="clientName" name="name" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientEmail" class="form-label mono-label">EMAIL ADDRESS</label>
+                  <input type="email" id="clientEmail" name="email" placeholder="you@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="projectBrief" class="form-label mono-label">TELL ME ABOUT YOUR VISION</label>
+                <textarea id="projectBrief" name="brief" rows="4" placeholder="Share your idea, vibe, timeline, or dream visuals..." required></textarea>
+              </div>
+
+              <div class="form-footer">
+                <span class="form-note mono-label" id="formStatusNote">Typically replies within 24–48 hours ♥</span>
+                <button type="submit" class="btn btn-primary">
+                  <span>Send Inquiry</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess" hidden>
+              <span class="success-badge mono-label">♥ INQUIRY READY</span>
+              <h3>Thank you, <span id="successName">friend</span>!</h3>
+              <p>
+                Your note for <strong id="successService">your project</strong> is ready. Open it in your email app below or send another inquiry anytime.
+              </p>
+              <div class="form-success-actions">
+                <a href="#" class="btn btn-primary" id="mailtoLaunchBtn">Open in Email Client ↗</a>
+                <button type="button" class="btn btn-outline" id="resetFormBtn">Send Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Syd Studio · Fatimah Syedah</span>
+        <span class="mono-label">© <span id="currentYear">2026</span> · Graphic Design · Illustration · Branding · Visuals · AI Video</span>
+      </div>
+      <a href="#top" class="back-to-top mono-label">Float Back Up ↑</a>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-topbar">
+        <span class="mono-label" id="modalMeta">01 / GRAPHIC DESIGN · 2026</span>
+        <div class="modal-nav-actions">
+          <button type="button" class="modal-icon-btn" id="modalPrevBtn" aria-label="Previous project">←</button>
+          <button type="button" class="modal-icon-btn" id="modalNextBtn" aria-label="Next project">→</button>
+          <button type="button" class="modal-close-btn mono-label" id="modalCloseBtn" aria-label="Close case study">ESC ✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN AI SHOWREEL LIGHTBOX -->
+  <div class="reel-lightbox" id="reelLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Fatimah Syedah AI Showreel Player">
+    <div class="lightbox-topbar">
+      <div class="lightbox-title-group">
+        <span class="rec-dot"></span>
+        <span class="mono-label">SYD STUDIO BY FATIMAH SYEDAH — VIDEO SHOWREEL</span>
+      </div>
+      <button type="button" class="modal-close-btn mono-label" id="closeLightboxBtn" aria-label="Close showreel">CLOSE ✕</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <div class="lightbox-frame">
+        <img id="lightboxImg" src="./assets/poster-competition.jpg" alt="Showreel scene" class="lightbox-img is-playing" />
+        <video id="lightboxVideo" class="lightbox-video" controls playsinline loop hidden></video>
+        <div class="lightbox-caption-bar">
+          <div>
+            <span class="mono-label" id="lightboxSceneIndex">SCENE 01 / 02</span>
+            <h3 id="lightboxSceneTitle">True Beauty</h3>
+          </div>
+          <span class="mono-label" id="lightboxSceneMeta">AI VIDEO CREATION · 9:16</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lightbox-controls">
+      <button type="button" class="ctrl-play-btn" id="lightboxPlayBtn" aria-label="Toggle showreel playback">
+        <span id="lightboxPlayIcon">❚❚</span>
+      </button>
+      <div class="lightbox-chapters" id="lightboxChapters">
+        <!-- Populated dynamically -->
+      </div>
+      <span class="mono-label" id="lightboxTimecode">00:00:00:00</span>
+    </div>
+  </div>
+
+  <!-- Cute Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
