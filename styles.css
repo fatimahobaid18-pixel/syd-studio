@@ -200,7 +200,13 @@ button {
 body.fx-paused .sakura-canvas,
 body.fx-paused .roaming-stage {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+}
+
+body.fx-paused .sakura-bg-image,
+body.fx-paused .float-shape {
+  animation-play-state: paused;
 }
 
 /* ==========================================================================

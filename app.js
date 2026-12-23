@@ -22,7 +22,7 @@
     lightboxPlaying: true,
     lightboxSceneIndex: 0,
     lightboxTick: 0,
-    fxEnabled: true
+    fxEnabled: false
   };
 
   /* ---------- Helpers ---------- */
@@ -60,6 +60,10 @@
      Inspired by Antigravity's floating particles + gentle wind & cursor swirl!
      ========================================================================== */
   let spawnBurstAt = () => {};
+  let startSakuraLoop = () => {};
+  let stopSakuraLoop = () => {};
+  let startPetsLoop = () => {};
+  let stopPetsLoop = () => {};
 
   function initSakuraCanvas() {
     const canvas = $("#sakuraCanvas");
@@ -228,9 +232,13 @@
     }
 
     let time = 0;
+    let rafId = null;
     function tick() {
-      requestAnimationFrame(tick);
-      if (!state.fxEnabled) return;
+      if (!state.fxEnabled) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
 
       time += 0.015;
       ctx.clearRect(0, 0, width, height);
@@ -295,7 +303,20 @@
       }
     }
 
-    tick();
+    startSakuraLoop = () => {
+      if (!rafId) {
+        resize();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    stopSakuraLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      ctx.clearRect(0, 0, width, height);
+    };
   }
 
   /* ==========================================================================
@@ -379,9 +400,13 @@
       });
     });
 
+    let petsRafId = null;
     function animatePets() {
-      requestAnimationFrame(animatePets);
-      if (!state.fxEnabled) return;
+      if (!state.fxEnabled) {
+        petsRafId = null;
+        return;
+      }
+      petsRafId = requestAnimationFrame(animatePets);
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -426,7 +451,18 @@
       });
     }
 
-    animatePets();
+    startPetsLoop = () => {
+      if (!petsRafId) {
+        petsRafId = requestAnimationFrame(animatePets);
+      }
+    };
+
+    stopPetsLoop = () => {
+      if (petsRafId) {
+        cancelAnimationFrame(petsRafId);
+        petsRafId = null;
+      }
+    };
   }
 
   /* ---------- Theme & Bloom FX Toggles ---------- */
@@ -434,6 +470,9 @@
     const saved = localStorage.getItem("fs-cocoa-theme");
     const initial = saved === "twilight" ? "twilight" : "blossom";
     applyTheme(initial);
+
+    // Bloom effects default to OFF for fast, lag-free loading on every device
+    document.body.classList.toggle("fx-paused", !state.fxEnabled);
 
     $("#themeToggle")?.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
@@ -450,7 +489,14 @@
       const lbl = $("#fxLabel");
       if (btn) btn.setAttribute("aria-pressed", String(state.fxEnabled));
       if (lbl) lbl.textContent = state.fxEnabled ? "Bloom On" : "Bloom Off";
-      showToast(state.fxEnabled ? "🌸 Cherry blossoms & GIF pals active!" : "Paused petals & GIF pals");
+      if (state.fxEnabled) {
+        startSakuraLoop();
+        startPetsLoop();
+      } else {
+        stopSakuraLoop();
+        stopPetsLoop();
+      }
+      showToast(state.fxEnabled ? "🌸 Cherry blossoms & GIF pals on!" : "Bloom effects paused for lightweight mode");
     });
   }
 
@@ -1207,8 +1253,11 @@
       }
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DATA.profile.email)}`, {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
@@ -1224,6 +1273,7 @@
             _captcha: "false"
           })
         });
+        clearTimeout(timeoutId);
 
         const result = await res.json().catch(() => ({}));
         if (!res.ok || result.success === "false") {
