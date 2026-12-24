@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blossom">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,35 +13,30 @@
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="fx-paused">
-  <!-- Dreamy Animated Bubblegum Sakura Background Layer -->
-  <div class="sakura-bg-layer" aria-hidden="true">
-    <div class="sakura-bg-image"></div>
-    <div class="sakura-bg-veil"></div>
-    <!-- Soft floating bubblegum shapes -->
-    <div class="float-shape shape-1"></div>
-    <div class="float-shape shape-2"></div>
-    <div class="float-shape shape-3"></div>
+<body>
+  <!-- Midnight Blue Sky Background Layer -->
+  <div class="midnight-bg-layer" aria-hidden="true">
+    <div class="midnight-bg-glow"></div>
   </div>
 
-  <!-- Interactive Cherry Blossom Petals & Floating Dots Canvas (Top-Right Origin) -->
+  <!-- Lightweight Antigravity-Style Twinkling Stars & Soft Snow Canvas -->
   <canvas id="sakuraCanvas" class="sakura-canvas" aria-hidden="true"></canvas>
 
-  <!-- Cute Roaming Animated GIF Companions -->
-  <div class="roaming-stage" id="roamingStage" aria-hidden="false">
-    <button type="button" class="roaming-pet pet-bunny" id="petBunny" aria-label="Say hi to Mochi the sakura bunny">
-      <span class="pet-bubble" id="bunnyBubble">hi! welcome to Syd Studio 🌸</span>
-      <img src="./assets/sakura-bunny.gif" alt="Cute hopping sakura bunny GIF" class="pet-gif" />
+  <!-- Optional Cute Roaming Animated GIF Companions (hidden by default for zero lag) -->
+  <div class="roaming-stage is-hidden" id="roamingStage" aria-hidden="true">
+    <button type="button" class="roaming-pet pet-bunny" id="petBunny" aria-label="Say hi to Mochi the bunny">
+      <span class="pet-bubble" id="bunnyBubble">hi! welcome to Syd Studio ✨</span>
+      <img src="./assets/sakura-bunny.gif" alt="Cute hopping bunny GIF" class="pet-gif" loading="lazy" />
     </button>
 
     <button type="button" class="roaming-pet pet-cat" id="petCat" aria-label="Say hi to Peach the studio kitty">
-      <span class="pet-bubble" id="catBubble">let's make it real! 🎀</span>
-      <img src="./assets/sakura-cat.gif" alt="Cute trotting peach kitty GIF" class="pet-gif" />
+      <span class="pet-bubble" id="catBubble">let's make it real! ✦</span>
+      <img src="./assets/sakura-cat.gif" alt="Cute trotting kitty GIF" class="pet-gif" loading="lazy" />
     </button>
 
     <button type="button" class="roaming-pet pet-cloud" id="petCloud" aria-label="Say hi to Kumo the floating cloud">
-      <span class="pet-bubble" id="cloudBubble">dreamy vibes ✨</span>
-      <img src="./assets/sakura-cloud.gif" alt="Cute floating pastel cloud GIF" class="pet-gif" />
+      <span class="pet-bubble" id="cloudBubble">midnight starlight ✨</span>
+      <img src="./assets/sakura-cloud.gif" alt="Cute floating cloud GIF" class="pet-gif" loading="lazy" />
     </button>
   </div>
 
@@ -74,14 +69,14 @@
       </nav>
 
       <div class="header-actions">
-        <button class="pill-toggle" id="fxToggle" type="button" aria-pressed="false" title="Toggle falling cherry blossoms & roaming GIF companions">
-          <span aria-hidden="true">🌸</span>
-          <span id="fxLabel">Bloom Off</span>
+        <button class="pill-toggle" id="fxToggle" type="button" aria-pressed="true" title="Toggle Antigravity-style drifting stars & snow">
+          <span aria-hidden="true">✦</span>
+          <span id="fxLabel">Stars On</span>
         </button>
 
-        <button class="pill-toggle" id="themeToggle" type="button" aria-label="Switch between Cocoa Brown and Bubblegum Cream theme">
+        <button class="pill-toggle" id="themeToggle" type="button" aria-label="Switch between Midnight Blue and Ivory theme">
           <span class="theme-dot" aria-hidden="true"></span>
-          <span id="themeLabel">Cocoa</span>
+          <span id="themeLabel">Midnight</span>
         </button>
 
         <a href="#contact" class="btn btn-primary btn-sm header-cta">Let's Talk</a>
@@ -125,7 +120,7 @@
             <path d="M24 18C18 10 8 7 5 13C2 19 8 26 16 23C19.5 21.7 22 20 24 18Z" fill="currentColor" opacity="0.92"/>
             <path d="M24 18C30 10 40 7 43 13C46 19 40 26 32 23C28.5 21.7 26 20 24 18Z" fill="currentColor" opacity="0.92"/>
             <path d="M24 19L17 34M24 19L31 34" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="24" cy="18.5" r="4" fill="#FFF5F9" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="24" cy="18.5" r="4" fill="#0B132B" stroke="currentColor" stroke-width="2.2"/>
           </svg>
         </div>
         <div class="hero-deco deco-heart-bl" aria-hidden="true">

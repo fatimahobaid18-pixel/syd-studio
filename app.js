@@ -22,7 +22,7 @@
     lightboxPlaying: true,
     lightboxSceneIndex: 0,
     lightboxTick: 0,
-    fxEnabled: false
+    fxEnabled: true
   };
 
   /* ---------- Helpers ---------- */
@@ -56,8 +56,8 @@
   }
 
   /* ==========================================================================
-     1. INTERACTIVE CHERRY BLOSSOM PETALS & FLOATING DOTS (TOP-RIGHT ORIGIN)
-     Inspired by Antigravity's floating particles + gentle wind & cursor swirl!
+     1. LIGHTWEIGHT ANTIGRAVITY-STYLE TWINKLING STARS & SOFT SNOW PARTICLES
+     Ultra-lightweight crisp ivory specks gently floating & twinkling in midnight sky
      ========================================================================== */
   let spawnBurstAt = () => {};
   let startSakuraLoop = () => {};
@@ -91,147 +91,53 @@
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
-    });
+    }, { passive: true });
     window.addEventListener("mouseleave", () => {
       mouse.active = false;
     });
 
-    const PETAL_COLORS = [
-      { fill: "#ffd1e3", rim: "#ff9ec2" },
-      { fill: "#ffb8d4", rim: "#ff8ab7" },
-      { fill: "#ffe4ee", rim: "#ffb3cf" },
-      { fill: "#fff0f6", rim: "#ffc2d9" },
-      { fill: "#ffc4dc", rim: "#f57fa9" }
-    ];
+    // Adapt particle count automatically so phones stay silky smooth
+    const particleCount = width < 640 ? 34 : 68;
 
-    const DOT_COLORS = ["#ffb5d2", "#ffd6e8", "#e5c6ff", "#ffe5b8", "#ff8fb8"];
-
-    function createPetal(prewarm = false) {
-      // Spawn specifically from the TOP-RIGHT corner zone
-      const fromRightEdge = Math.random() < 0.42;
-      let x, y;
-      if (prewarm) {
-        // Distribute along diagonal stream from top-right to bottom-left on initial load
-        const t = Math.random();
-        x = width * (0.12 + 0.92 * Math.random());
-        y = height * Math.random();
-        if (t > 0.5) {
-          x = width - Math.random() * width * 0.72;
-          y = Math.random() * height * 0.7;
-        }
-      } else if (fromRightEdge) {
-        x = width + 10 + Math.random() * 45;
-        y = -15 + Math.random() * (height * 0.48);
-      } else {
-        x = width * (0.42 + Math.random() * 0.65);
-        y = -25 - Math.random() * 60;
-      }
-
-      const depth = 0.55 + Math.random() * 0.85;
-      const palette = PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)];
+    function createStarSnow(prewarm = false) {
+      const isLargerFlake = Math.random() < 0.22;
       return {
-        kind: "petal",
-        x,
-        y,
-        vx: -(0.65 + Math.random() * 1.15) * depth, // drifts left from top-right!
-        vy: (0.65 + Math.random() * 1.05) * depth,  // falls gently downward
+        x: Math.random() * width,
+        y: prewarm ? Math.random() * height : -8 - Math.random() * 24,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: isLargerFlake ? 0.26 + Math.random() * 0.32 : 0.1 + Math.random() * 0.22,
         pushX: 0,
         pushY: 0,
-        size: (7 + Math.random() * 8.5) * depth,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.032,
-        flutterPhase: Math.random() * Math.PI * 2,
-        flutterSpeed: 0.028 + Math.random() * 0.035,
-        swayAmp: 0.35 + Math.random() * 0.55,
-        opacity: 0.55 + Math.random() * 0.4,
-        palette
+        size: isLargerFlake ? 1.6 + Math.random() * 1.1 : 0.8 + Math.random() * 1.1,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.018 + Math.random() * 0.028,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.012,
+        baseAlpha: isLargerFlake ? 0.55 + Math.random() * 0.35 : 0.28 + Math.random() * 0.52,
+        isSparkle: Math.random() < 0.14
       };
     }
 
-    function createFloatingDot(prewarm = false) {
-      // Antigravity-style luminous floating sakura pollen dots drifting from top-right
-      return {
-        kind: "dot",
-        x: prewarm ? Math.random() * width : width * (0.45 + Math.random() * 0.6),
-        y: prewarm ? Math.random() * height : -12 - Math.random() * 40,
-        vx: -(0.22 + Math.random() * 0.5),
-        vy: 0.25 + Math.random() * 0.45,
-        pushX: 0,
-        pushY: 0,
-        size: 1.8 + Math.random() * 2.8,
-        pulsePhase: Math.random() * Math.PI * 2,
-        pulseSpeed: 0.03 + Math.random() * 0.03,
-        color: DOT_COLORS[Math.floor(Math.random() * DOT_COLORS.length)],
-        opacity: 0.45 + Math.random() * 0.45
-      };
-    }
+    const particles = Array.from({ length: particleCount }, () => createStarSnow(true));
 
-    const petals = Array.from({ length: 34 }, () => createPetal(true));
-    const dots = Array.from({ length: 26 }, () => createFloatingDot(true));
-    const bursts = [];
-
-    spawnBurstAt = (bx, by) => {
-      if (!state.fxEnabled) return;
-      for (let i = 0; i < 8; i++) {
-        const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
-        const speed = 1.6 + Math.random() * 2.6;
-        bursts.push({
-          x: bx,
-          y: by,
-          vx: Math.cos(a) * speed,
-          vy: Math.sin(a) * speed - 0.8,
-          size: 5 + Math.random() * 5,
-          angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.14,
-          life: 1,
-          palette: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
-        });
-      }
-    };
-
-    function drawSakuraPetal(p, alpha) {
+    function drawTinyStar(x, y, r, alpha, color) {
       ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.angle);
-      const flutterScale = 0.48 + 0.52 * Math.abs(Math.cos(p.flutterPhase));
-      ctx.scale(1, flutterScale);
       ctx.globalAlpha = alpha;
-
-      const s = p.size;
-      // Heart-notched cherry blossom petal silhouette
-      const grad = ctx.createRadialGradient(0, -s * 0.2, s * 0.1, 0, 0, s * 1.25);
-      grad.addColorStop(0, "#fff8fb");
-      grad.addColorStop(0.55, p.palette.fill);
-      grad.addColorStop(1, p.palette.rim);
-
-      ctx.fillStyle = grad;
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.moveTo(0, s * 0.9);
-      ctx.bezierCurveTo(s * 0.95, s * 0.45, s * 0.95, -s * 0.65, s * 0.24, -s * 0.85);
-      ctx.lineTo(0, -s * 0.48); // signature sakura petal notch
-      ctx.lineTo(-s * 0.24, -s * 0.85);
-      ctx.bezierCurveTo(-s * 0.95, -s * 0.65, -s * 0.95, s * 0.45, 0, s * 0.9);
+      ctx.moveTo(x, y - r * 2.2);
+      ctx.lineTo(x + r * 0.55, y - r * 0.55);
+      ctx.lineTo(x + r * 2.2, y);
+      ctx.lineTo(x + r * 0.55, y + r * 0.55);
+      ctx.lineTo(x, y + r * 2.2);
+      ctx.lineTo(x - r * 0.55, y + r * 0.55);
+      ctx.lineTo(x - r * 2.2, y);
+      ctx.lineTo(x - r * 0.55, y - r * 0.55);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
 
-    function applyCursorPhysics(item, radius = 125) {
-      if (mouse.active) {
-        const dx = item.x - mouse.x;
-        const dy = item.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < radius) {
-          const force = (1 - dist / radius) * 0.55;
-          item.pushX += (dx / dist) * force;
-          item.pushY += (dy / dist) * force;
-        }
-      }
-      item.pushX *= 0.94;
-      item.pushY *= 0.94;
-    }
-
-    let time = 0;
     let rafId = null;
     function tick() {
       if (!state.fxEnabled) {
@@ -240,67 +146,51 @@
       }
       rafId = requestAnimationFrame(tick);
 
-      time += 0.015;
       ctx.clearRect(0, 0, width, height);
+      const isIvoryMode = document.documentElement.getAttribute("data-theme") === "ivory";
+      const dotColor = isIvoryMode ? "#1d3266" : "#faf6ec";
 
-      // Gentle breeze wave coming from top-right
-      const breeze = Math.sin(time * 0.9) * 0.22;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.twinklePhase += p.twinkleSpeed;
+        p.swayPhase += p.swaySpeed;
 
-      // 1. Floating pastel dots (Antigravity-like particle atmosphere)
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        applyCursorPhysics(d, 130);
-        d.pulsePhase += d.pulseSpeed;
-        d.x += d.vx + breeze * 0.5 + d.pushX;
-        d.y += d.vy + Math.cos(d.pulsePhase) * 0.16 + d.pushY;
+        // Subtle Antigravity-style cursor drift
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 110) {
+            const force = (1 - dist / 110) * 0.28;
+            p.pushX += (dx / dist) * force;
+            p.pushY += (dy / dist) * force;
+          }
+        }
+        p.pushX *= 0.93;
+        p.pushY *= 0.93;
 
-        if (d.x < -20 || d.y > height + 20) {
-          dots[i] = createFloatingDot(false);
+        p.x += p.vx + Math.sin(p.swayPhase) * 0.16 + p.pushX;
+        p.y += p.vy + p.pushY;
+
+        if (p.y > height + 10) {
+          particles[i] = createStarSnow(false);
           continue;
         }
+        if (p.x < -10) p.x = width + 8;
+        if (p.x > width + 10) p.x = -8;
 
-        const glowAlpha = d.opacity * (0.65 + 0.35 * Math.sin(d.pulsePhase));
-        ctx.save();
-        ctx.globalAlpha = glowAlpha;
-        ctx.fillStyle = d.color;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // 2. Falling cherry blossom petals from top-right
-      for (let i = 0; i < petals.length; i++) {
-        const p = petals[i];
-        applyCursorPhysics(p, 140);
-        p.flutterPhase += p.flutterSpeed;
-        p.angle += p.spin + p.pushX * 0.015;
-
-        p.x += p.vx + breeze - Math.sin(p.flutterPhase) * p.swayAmp + p.pushX;
-        p.y += p.vy + Math.cos(p.flutterPhase) * 0.25 + p.pushY;
-
-        if (p.x < -45 || p.y > height + 45) {
-          petals[i] = createPetal(false);
-          continue;
+        const alpha = p.baseAlpha * (0.45 + 0.55 * Math.sin(p.twinklePhase));
+        if (p.isSparkle && p.size > 1.35) {
+          drawTinyStar(p.x, p.y, p.size, alpha * 0.9, dotColor);
+        } else {
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = dotColor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
         }
-
-        drawSakuraPetal(p, p.opacity);
       }
-
-      // 3. Cute petal bursts on interaction
-      for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.05;
-        b.angle += b.spin;
-        b.life -= 0.022;
-        if (b.life <= 0) {
-          bursts.splice(i, 1);
-          continue;
-        }
-        drawSakuraPetal({ ...b, flutterPhase: b.life * 6 }, b.life);
-      }
+      ctx.globalAlpha = 1;
     }
 
     startSakuraLoop = () => {
@@ -317,6 +207,11 @@
       }
       ctx.clearRect(0, 0, width, height);
     };
+
+    // Start lightweight Antigravity stars/snow unless user prefers reduced motion
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && state.fxEnabled) {
+      startSakuraLoop();
+    }
   }
 
   /* ==========================================================================
@@ -465,21 +360,20 @@
     };
   }
 
-  /* ---------- Theme & Bloom FX Toggles ---------- */
+  /* ---------- Theme & Starlight FX Toggles ---------- */
   function initThemeAndFx() {
-    const saved = localStorage.getItem("fs-cocoa-theme");
-    const initial = saved === "twilight" ? "twilight" : "blossom";
+    const saved = localStorage.getItem("fs-midnight-theme");
+    const initial = saved === "ivory" ? "ivory" : "midnight";
     applyTheme(initial);
 
-    // Bloom effects default to OFF for fast, lag-free loading on every device
     document.body.classList.toggle("fx-paused", !state.fxEnabled);
 
     $("#themeToggle")?.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "twilight" ? "blossom" : "twilight";
+      const next = current === "ivory" ? "midnight" : "ivory";
       applyTheme(next);
-      localStorage.setItem("fs-cocoa-theme", next);
-      showToast(next === "blossom" ? "🍫 Cocoa & Sakura Pink" : "🌸 Bubblegum Cream Mode");
+      localStorage.setItem("fs-midnight-theme", next);
+      showToast(next === "midnight" ? "✦ Midnight Blue & Ivory" : "☁️ Warm Ivory Mode");
     });
 
     $("#fxToggle")?.addEventListener("click", () => {
@@ -488,22 +382,20 @@
       const btn = $("#fxToggle");
       const lbl = $("#fxLabel");
       if (btn) btn.setAttribute("aria-pressed", String(state.fxEnabled));
-      if (lbl) lbl.textContent = state.fxEnabled ? "Bloom On" : "Bloom Off";
+      if (lbl) lbl.textContent = state.fxEnabled ? "Stars On" : "Stars Off";
       if (state.fxEnabled) {
         startSakuraLoop();
-        startPetsLoop();
       } else {
         stopSakuraLoop();
-        stopPetsLoop();
       }
-      showToast(state.fxEnabled ? "🌸 Cherry blossoms & GIF pals on!" : "Bloom effects paused for lightweight mode");
+      showToast(state.fxEnabled ? "✦ Drifting stars & snow on" : "Paused starlight particles");
     });
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const label = $("#themeLabel");
-    if (label) label.textContent = theme === "twilight" ? "Cream" : "Cocoa";
+    if (label) label.textContent = theme === "ivory" ? "Ivory" : "Midnight";
   }
 
   /* ---------- Scroll Progress & Active Section Nav ---------- */
