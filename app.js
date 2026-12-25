@@ -147,8 +147,9 @@
       rafId = requestAnimationFrame(tick);
 
       ctx.clearRect(0, 0, width, height);
-      const isIvoryMode = document.documentElement.getAttribute("data-theme") === "ivory";
-      const dotColor = isIvoryMode ? "#1d3266" : "#faf6ec";
+      const isEvening = document.documentElement.getAttribute("data-theme") === "evening";
+      const dotColor = isEvening ? "#fbf4ee" : "#c77691";
+      const starColor = isEvening ? "#dfc088" : "#b7894c";
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -181,7 +182,7 @@
 
         const alpha = p.baseAlpha * (0.45 + 0.55 * Math.sin(p.twinklePhase));
         if (p.isSparkle && p.size > 1.35) {
-          drawTinyStar(p.x, p.y, p.size, alpha * 0.9, dotColor);
+          drawTinyStar(p.x, p.y, p.size, alpha * 0.92, starColor);
         } else {
           ctx.globalAlpha = alpha;
           ctx.fillStyle = dotColor;
@@ -360,20 +361,20 @@
     };
   }
 
-  /* ---------- Theme & Starlight FX Toggles ---------- */
+  /* ---------- Theme & Shimmer FX Toggles ---------- */
   function initThemeAndFx() {
-    const saved = localStorage.getItem("fs-midnight-theme");
-    const initial = saved === "ivory" ? "ivory" : "midnight";
+    const saved = localStorage.getItem("fs-parlor-theme");
+    const initial = saved === "evening" ? "evening" : "regency";
     applyTheme(initial);
 
     document.body.classList.toggle("fx-paused", !state.fxEnabled);
 
     $("#themeToggle")?.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "ivory" ? "midnight" : "ivory";
+      const next = current === "evening" ? "regency" : "evening";
       applyTheme(next);
-      localStorage.setItem("fs-midnight-theme", next);
-      showToast(next === "midnight" ? "✦ Midnight Blue & Ivory" : "☁️ Warm Ivory Mode");
+      localStorage.setItem("fs-parlor-theme", next);
+      showToast(next === "regency" ? "❖ Regency Floral Parlor" : "✦ Candlelit Evening Salon");
     });
 
     $("#fxToggle")?.addEventListener("click", () => {
@@ -382,20 +383,20 @@
       const btn = $("#fxToggle");
       const lbl = $("#fxLabel");
       if (btn) btn.setAttribute("aria-pressed", String(state.fxEnabled));
-      if (lbl) lbl.textContent = state.fxEnabled ? "Stars On" : "Stars Off";
+      if (lbl) lbl.textContent = state.fxEnabled ? "Shimmer On" : "Shimmer Off";
       if (state.fxEnabled) {
         startSakuraLoop();
       } else {
         stopSakuraLoop();
       }
-      showToast(state.fxEnabled ? "✦ Drifting stars & snow on" : "Paused starlight particles");
+      showToast(state.fxEnabled ? "✦ Gilded shimmer particles on" : "Paused shimmer particles");
     });
   }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const label = $("#themeLabel");
-    if (label) label.textContent = theme === "ivory" ? "Ivory" : "Midnight";
+    if (label) label.textContent = theme === "evening" ? "Evening" : "Parlor";
   }
 
   /* ---------- Scroll Progress & Active Section Nav ---------- */

@@ -4,57 +4,62 @@
    ========================================================================== */
 
 :root {
-  /* Midnight Blue Background + Warm Ivory Text & Accents (Default) */
-  --bg: #0b132b;
-  --bg-elevated: rgba(15, 25, 54, 0.88);
-  --bg-panel: rgba(20, 33, 68, 0.86);
-  --bg-panel-solid: #152246;
-  --surface-hover: rgba(29, 46, 92, 0.92);
-  --text: #faf6ec;
-  --text-muted: #dbd4c3;
-  --text-soft: #aba598;
-  --accent: #f3e4c3;
-  --accent-hover: #fff7e6;
-  --accent-warm: #e8d5ae;
-  --accent-soft: rgba(250, 246, 236, 0.12);
-  --border: rgba(250, 246, 236, 0.14);
-  --border-strong: rgba(250, 246, 236, 0.3);
-  --header-bg: rgba(11, 19, 43, 0.84);
-  --shadow-lg: 0 26px 64px rgba(3, 6, 18, 0.62);
-  --shadow-sm: 0 10px 28px rgba(3, 6, 18, 0.42);
+  /* Bridgerton Floral Parlor: Parchment Cream + Antique Gold + Dusty Rose + Regency Sage */
+  --bg: #fcf8f0;
+  --bg-elevated: rgba(252, 246, 238, 0.86);
+  --bg-panel: rgba(255, 253, 249, 0.91);
+  --bg-panel-solid: #fffcf7;
+  --surface-hover: rgba(247, 235, 232, 0.95);
+  --text: #4a3137;
+  --text-muted: #785b63;
+  --text-soft: #967c82;
+  --accent: #b7894c;
+  --accent-hover: #9a6f36;
+  --accent-rose: #c77691;
+  --accent-sage: #7e8a6e;
+  --accent-warm: #d4ab70;
+  --accent-soft: rgba(235, 198, 209, 0.34);
+  --border: rgba(183, 137, 76, 0.28);
+  --border-strong: rgba(183, 137, 76, 0.54);
+  --header-bg: rgba(255, 252, 247, 0.88);
+  --shadow-lg: 0 24px 60px rgba(96, 62, 66, 0.14);
+  --shadow-sm: 0 10px 26px rgba(96, 62, 66, 0.09);
 
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-hero: "Lilita One", "Fredoka", cursive, sans-serif;
-  --font-heading: "Fredoka", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hero: "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-crest: "Cinzel", Georgia, serif;
   --font-serif: var(--font-heading);
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Cinzel", "JetBrains Mono", serif;
 
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 28px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --container-max: 1280px;
 }
 
-[data-theme="ivory"] {
-  /* Soft Warm Ivory Alternate Light Mode */
-  --bg: #faf6ec;
-  --bg-elevated: rgba(242, 236, 222, 0.88);
-  --bg-panel: rgba(255, 253, 248, 0.92);
-  --bg-panel-solid: #fffdf8;
-  --surface-hover: rgba(235, 228, 212, 0.94);
-  --text: #0d1836;
-  --text-muted: #39486d;
-  --text-soft: #667599;
-  --accent: #1d3266;
-  --accent-hover: #13234a;
-  --accent-warm: #2c478a;
-  --accent-soft: rgba(13, 24, 54, 0.08);
-  --border: rgba(13, 24, 54, 0.14);
-  --border-strong: rgba(13, 24, 54, 0.28);
-  --header-bg: rgba(250, 246, 236, 0.88);
-  --shadow-lg: 0 24px 58px rgba(13, 24, 54, 0.14);
-  --shadow-sm: 0 10px 26px rgba(13, 24, 54, 0.09);
+[data-theme="evening"] {
+  /* Candlelit Velvet Evening Mode: Deep Plum-Espresso + Champagne Gold + Blush Pearl */
+  --bg: #26181d;
+  --bg-elevated: rgba(42, 27, 33, 0.88);
+  --bg-panel: rgba(52, 34, 41, 0.88);
+  --bg-panel-solid: #311f26;
+  --surface-hover: rgba(68, 45, 54, 0.94);
+  --text: #fbf4ee;
+  --text-muted: #e3cfd2;
+  --text-soft: #baa0a6;
+  --accent: #dfc088;
+  --accent-hover: #f0d7a6;
+  --accent-rose: #e79eb6;
+  --accent-sage: #a3b192;
+  --accent-warm: #e6cb99;
+  --accent-soft: rgba(223, 192, 136, 0.16);
+  --border: rgba(223, 192, 136, 0.24);
+  --border-strong: rgba(223, 192, 136, 0.48);
+  --header-bg: rgba(38, 24, 29, 0.88);
+  --shadow-lg: 0 26px 64px rgba(10, 4, 7, 0.56);
+  --shadow-sm: 0 12px 28px rgba(10, 4, 7, 0.4);
 }
 
 /* Reset & Base */
@@ -74,13 +79,13 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background-color 0.4s var(--ease-out), color 0.35s var(--ease-out);
+  transition: color 0.35s var(--ease-out);
 }
 
 [hidden] {
@@ -111,32 +116,42 @@ button {
 }
 
 /* ==========================================================================
-   MIDNIGHT BLUE SKY BACKGROUND + LIGHTWEIGHT ANTIGRAVITY STAR/SNOW CANVAS
+   VINTAGE REGENCY FLORAL WALLPAPER + LIGHTWEIGHT GILDED SHIMMER CANVAS
    ========================================================================== */
-.midnight-bg-layer {
+.floral-bg-layer {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse 85% 65% at 50% -10%, #182957 0%, #0b132b 58%, #070d1f 100%);
+  background-color: var(--bg);
+}
+
+.floral-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/floral-wallpaper.jpg");
+  background-repeat: repeat;
+  background-size: 460px auto;
+  background-position: top center;
+  opacity: 0.96;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.floral-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 15%, rgba(255, 252, 247, 0.22) 0%, rgba(252, 246, 238, 0.38) 100%);
   transition: background 0.4s ease;
 }
 
-[data-theme="ivory"] .midnight-bg-layer {
-  background: radial-gradient(ellipse 90% 70% at 50% -10%, #fffdf8 0%, #faf6ec 60%, #f1eadb 100%);
+[data-theme="evening"] .floral-bg-pattern {
+  opacity: 0.14;
+  filter: sepia(0.35) brightness(0.7);
 }
 
-.midnight-bg-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle 420px at 85% 14%, rgba(243, 228, 195, 0.08) 0%, transparent 70%),
-    radial-gradient(circle 380px at 14% 72%, rgba(112, 152, 240, 0.1) 0%, transparent 72%);
-}
-
-[data-theme="ivory"] .midnight-bg-glow {
-  opacity: 0.25;
+[data-theme="evening"] .floral-bg-veil {
+  background: radial-gradient(ellipse 90% 70% at 50% 10%, rgba(56, 34, 43, 0.65) 0%, rgba(30, 18, 23, 0.9) 100%);
 }
 
 .sakura-canvas {
@@ -244,7 +259,7 @@ body.fx-paused .sakura-canvas {
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, rgba(250, 246, 236, 0.5), var(--accent), #fffdf7);
+  background: linear-gradient(90deg, var(--accent-rose), var(--accent), var(--accent-sage));
   z-index: 120;
   transition: width 0.08s linear;
 }
@@ -256,18 +271,19 @@ body.fx-paused .sakura-canvas {
 }
 
 .mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.71rem;
-  letter-spacing: 0.09em;
+  font-family: var(--font-crest);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .serif-italic {
   font-family: var(--font-heading);
-  font-style: normal;
-  font-weight: 600;
-  color: var(--accent);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-rose);
 }
 
 .accent-period {
@@ -278,11 +294,11 @@ body.fx-paused .sakura-canvas {
   background: var(--bg-panel);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1.5px solid var(--border);
-  border-top: 1.5px solid rgba(250, 246, 236, 0.34);
+  border: 1px solid var(--border);
+  border-top: 1.5px solid var(--border-strong);
+  box-shadow: inset 0 0 0 4px rgba(223, 193, 132, 0.04), var(--shadow-sm);
   border-radius: var(--radius-lg);
-  padding: 34px;
-  box-shadow: var(--shadow-sm);
+  padding: 36px;
 }
 
 /* Buttons */
@@ -315,20 +331,21 @@ body.fx-paused .sakura-canvas {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #fffaf0, var(--accent));
-  color: #0b132b;
-  box-shadow: 0 10px 26px rgba(250, 246, 236, 0.18);
+  background: linear-gradient(135deg, #c77691, #b35f7c);
+  color: #fffdf9;
+  border: 1px solid rgba(183, 137, 76, 0.45);
+  box-shadow: 0 10px 24px rgba(179, 95, 124, 0.26);
 }
 
 .btn-primary:hover {
-  background: #ffffff;
-  box-shadow: 0 14px 32px rgba(250, 246, 236, 0.28);
+  background: linear-gradient(135deg, #b86582, #9e4d69);
+  box-shadow: 0 14px 30px rgba(179, 95, 124, 0.36);
 }
 
-[data-theme="ivory"] .btn-primary {
-  background: linear-gradient(135deg, #1d3266, #0b132b);
-  color: #faf6ec;
-  box-shadow: 0 10px 24px rgba(11, 19, 43, 0.22);
+[data-theme="evening"] .btn-primary {
+  background: linear-gradient(135deg, #ead19e, #cfa968);
+  color: #26181d;
+  box-shadow: 0 10px 24px rgba(223, 192, 136, 0.24);
 }
 
 .btn-outline {
@@ -378,22 +395,27 @@ body.fx-paused .sakura-canvas {
 
 .brand-monogram {
   width: 40px;
-  height: 40px;
+  height: 44px;
   min-width: 40px;
   flex-shrink: 0;
   border-radius: 50%;
   border: 1.5px solid var(--border-strong);
+  outline: 1px solid rgba(223, 193, 132, 0.25);
+  outline-offset: 2px;
   display: grid;
   place-items: center;
-  font-size: 1.15rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
   color: var(--accent);
   background: var(--bg-panel-solid);
-  box-shadow: 0 4px 12px rgba(250, 246, 236, 0.12);
+  box-shadow: 0 4px 16px rgba(223, 193, 132, 0.14);
   transition: transform 0.35s var(--ease-out), border-color 0.25s ease;
 }
 
 .brand-mark:hover .brand-monogram {
-  transform: rotate(24deg) scale(1.06);
+  transform: scale(1.06);
   border-color: var(--accent);
 }
 
@@ -404,10 +426,11 @@ body.fx-paused .sakura-canvas {
 }
 
 .brand-name {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.08rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-crest);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .brand-sub {
@@ -579,10 +602,10 @@ body.fx-paused .sakura-canvas {
 }
 
 /* ==========================================================================
-   HERO SECTION — Spacious Bubblegum Focal Showcase
+   HERO SECTION — Ornate Regency Cameo Frame Showcase
    ========================================================================== */
 .hero {
-  padding-top: clamp(42px, 5.5vw, 72px);
+  padding-top: clamp(28px, 3.8vw, 48px);
   position: relative;
 }
 
@@ -592,99 +615,147 @@ body.fx-paused .sakura-canvas {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 1040px;
-  padding-bottom: clamp(50px, 6vw, 78px);
-}
-
-/* Subtle floating decorative icons (sparkles, bow, hearts) */
-.hero-deco {
-  position: absolute;
-  color: var(--accent);
-  pointer-events: none;
-  opacity: 0.78;
-  animation: decoBob 5.5s ease-in-out infinite alternate;
-}
-
-.deco-sparkle-tl {
-  top: 22px;
-  left: 3%;
-  color: var(--accent);
-}
-
-.deco-bow-tr {
-  top: 12px;
-  right: 3%;
-  color: var(--accent);
-  animation-delay: -1.6s;
-  transform: rotate(10deg);
-}
-
-.deco-heart-bl {
-  bottom: 126px;
-  left: 6%;
-  color: var(--accent-warm);
-  animation-delay: -3.2s;
-}
-
-.deco-sparkle-br {
-  bottom: 132px;
-  right: 7%;
-  color: var(--accent);
-  animation-delay: -2.4s;
-}
-
-@keyframes decoBob {
-  0% { transform: translateY(0px) rotate(-4deg); }
-  100% { transform: translateY(-10px) rotate(6deg); }
+  max-width: 1060px;
+  padding-bottom: clamp(46px, 5.5vw, 72px);
 }
 
 .availability-pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 18px;
+  padding: 7px 18px;
   border-radius: 999px;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background: var(--bg-panel);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
-  margin-bottom: 28px;
+  margin-bottom: 14px;
 }
 
 .pulse-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(250, 246, 236, 0.5);
+  background: var(--accent-sage);
+  box-shadow: 0 0 0 0 rgba(126, 138, 110, 0.5);
   animation: pulseRing 2.2s infinite;
 }
 
 @keyframes pulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(250, 246, 236, 0.5); }
-  70% { box-shadow: 0 0 0 9px rgba(250, 246, 236, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(250, 246, 236, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(126, 138, 110, 0.5); }
+  70% { box-shadow: 0 0 0 9px rgba(126, 138, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(126, 138, 110, 0); }
+}
+
+/* Ornate Regency Cameo Frame Container (exact 1395:983 ratio) */
+.hero-cameo-frame {
+  position: relative;
+  width: min(670px, 94vw);
+  aspect-ratio: 1395 / 983;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.cameo-oval-bg {
+  position: absolute;
+  top: 25%;
+  bottom: 14%;
+  left: 10%;
+  right: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 253, 249, 0.97) 55%, rgba(252, 244, 240, 0.9) 100%);
+  z-index: 1;
+}
+
+[data-theme="evening"] .cameo-oval-bg {
+  background: radial-gradient(ellipse at center, rgba(44, 27, 34, 0.96) 55%, rgba(36, 22, 28, 0.9) 100%);
+}
+
+.cameo-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 16px 34px rgba(96, 62, 66, 0.16));
+}
+
+.cameo-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 11% 15% 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cameo-eyebrow {
+  font-size: clamp(0.56rem, 0.9vw, 0.66rem);
+  color: var(--accent);
+  margin-bottom: 5px;
 }
 
 .hero-title {
-  margin: 0 0 24px;
+  margin: 0 0 8px;
   font-family: var(--font-hero);
-  font-size: clamp(3.15rem, 6.8vw, 5.75rem);
-  font-weight: 400;
+  font-size: clamp(1.8rem, 4.3vw, 3.7rem);
+  font-weight: 600;
   line-height: 1.03;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .hero-highlight {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-rose);
+}
+
+/* Ornate Regency hairline divider */
+.regency-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(210px, 52%);
+  margin: 2px 0 0;
   color: var(--accent);
-  text-shadow: 0 0 28px rgba(250, 246, 236, 0.24);
+}
+
+.regency-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.regency-divider i {
+  font-style: normal;
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.hero-copy-card {
+  max-width: 740px;
+  padding: 26px 32px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-top: 1.5px solid var(--border-strong);
+  background: var(--bg-panel);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 4px rgba(183, 137, 76, 0.05), var(--shadow-sm);
+  margin-bottom: 28px;
 }
 
 .hero-lead {
-  margin: 0 0 36px;
+  margin: 0 0 24px;
   max-width: 60ch;
-  font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
   color: var(--text-muted);
   line-height: 1.75;
 }
@@ -693,8 +764,8 @@ body.fx-paused .sakura-canvas {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 44px;
+  gap: 14px;
+  margin-bottom: 0;
 }
 
 .hero-services {
@@ -708,16 +779,17 @@ body.fx-paused .sakura-canvas {
 .service-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
+  gap: 8px;
+  padding: 9px 18px;
   border-radius: 999px;
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background: var(--bg-panel);
   backdrop-filter: blur(14px);
   color: var(--text);
   font-family: var(--font-heading);
-  font-size: 0.89rem;
+  font-size: 1.04rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   box-shadow: var(--shadow-sm);
   transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -739,17 +811,20 @@ body.fx-paused .sakura-canvas {
 }
 
 .service-pill.is-highlight:hover {
-  background: var(--accent);
-  color: #0b132b;
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #fffdf9;
 }
 
 .service-pill.is-highlight:hover .pill-charm {
-  color: #0b132b;
+  color: #fffdf9;
 }
 
-[data-theme="ivory"] .service-pill.is-highlight:hover,
-[data-theme="ivory"] .service-pill.is-highlight:hover .pill-charm {
-  color: #faf6ec;
+[data-theme="evening"] .service-pill.is-highlight:hover,
+[data-theme="evening"] .service-pill.is-highlight:hover .pill-charm {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #26181d;
 }
 
 .hero-metrics {
@@ -889,7 +964,7 @@ body.fx-paused .sakura-canvas {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #faf6ec;
+  background: var(--accent-rose);
   display: inline-block;
   animation: recBlink 1.8s ease-in-out infinite;
 }
@@ -1008,8 +1083,12 @@ body.fx-paused .sakura-canvas {
 }
 
 .section-index {
-  display: block;
-  margin-bottom: 8px;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
   color: var(--accent);
   font-weight: 600;
 }
@@ -1017,9 +1096,9 @@ body.fx-paused .sakura-canvas {
 .section-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.1rem, 3.7vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.12;
+  font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.06;
   letter-spacing: -0.01em;
 }
 
@@ -1059,15 +1138,15 @@ body.fx-paused .sakura-canvas {
 }
 
 .filter-btn.is-active {
-  background: linear-gradient(135deg, #fffaf0, var(--accent));
-  color: #0b132b;
+  background: linear-gradient(135deg, #c77691, #b35f7c);
+  color: #fffdf9;
   border-color: transparent;
-  box-shadow: 0 8px 20px rgba(250, 246, 236, 0.16);
+  box-shadow: 0 8px 20px rgba(179, 95, 124, 0.24);
 }
 
-[data-theme="ivory"] .filter-btn.is-active {
-  background: #0b132b;
-  color: #faf6ec;
+[data-theme="evening"] .filter-btn.is-active {
+  background: var(--accent);
+  color: #26181d;
 }
 
 .filter-count {
@@ -1112,7 +1191,7 @@ body.fx-paused .sakura-canvas {
 .project-media {
   position: relative;
   overflow: hidden;
-  background: #23141f;
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
   aspect-ratio: 16 / 11;
   margin: 10px 10px 0;
   border-radius: calc(var(--radius-lg) - 8px);
@@ -1132,12 +1211,12 @@ body.fx-paused .sakura-canvas {
 
 .project-video.is-vertical {
   object-fit: contain;
-  background: radial-gradient(circle at center, #182957 0%, #070d1f 100%);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
 }
 
 .project-img.is-contain {
   object-fit: contain;
-  background: radial-gradient(circle at center, #101b38 0%, #050814 100%);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
   padding: 6px;
 }
 
@@ -1165,20 +1244,20 @@ body.fx-paused .sakura-canvas {
 .project-pill {
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(11, 19, 43, 0.84);
+  background: rgba(255, 252, 247, 0.92);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(250, 246, 236, 0.28);
-  color: #faf6ec;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
+  border: 1px solid rgba(183, 137, 76, 0.45);
+  color: #4a3137;
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .project-pill.is-video {
-  background: rgba(243, 228, 195, 0.94);
-  color: #0b132b;
+  background: rgba(199, 118, 145, 0.94);
+  color: #fffdf9;
   border-color: transparent;
 }
 
@@ -1200,10 +1279,10 @@ body.fx-paused .sakura-canvas {
 .project-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.48rem;
+  font-size: 1.72rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.22;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
 }
 
 .project-subtitle {
@@ -1249,10 +1328,9 @@ body.fx-paused .sakura-canvas {
    AI VIDEO STUDIO SECTION
    ========================================================================== */
 .section-cinema {
-  background: var(--bg-elevated);
-  backdrop-filter: blur(12px);
-  border-top: 1.5px solid var(--border);
-  border-bottom: 1.5px solid var(--border);
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .director-deck {
@@ -1263,13 +1341,13 @@ body.fx-paused .sakura-canvas {
 }
 
 .monitor-shell {
-  background: #0a1126;
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
   border: 1.5px solid var(--border-strong);
-  border-top: 2px solid rgba(250, 246, 236, 0.45);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  color: #faf6ec;
+  color: var(--text);
 }
 
 .monitor-top-bar {
@@ -1278,12 +1356,12 @@ body.fx-paused .sakura-canvas {
   justify-content: space-between;
   gap: 12px;
   padding: 13px 18px;
-  border-bottom: 1px solid rgba(250, 246, 236, 0.14);
-  background: #101b38;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel-solid);
 }
 
 .monitor-top-bar .mono-label {
-  color: rgba(255, 228, 240, 0.78);
+  color: var(--text-muted);
 }
 
 .monitor-status {
@@ -1295,22 +1373,22 @@ body.fx-paused .sakura-canvas {
 .monitor-expand-btn {
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 246, 236, 0.3);
-  color: #faf6ec !important;
+  border: 1px solid var(--border-strong);
+  color: var(--text) !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .monitor-expand-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0b132b !important;
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #fffdf9 !important;
 }
 
 .monitor-viewport {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #070d1f;
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 360px auto;
 }
 
 .monitor-img,
@@ -1328,7 +1406,7 @@ body.fx-paused .sakura-canvas {
 
 .monitor-video.is-vertical {
   object-fit: contain;
-  background: radial-gradient(circle at center, #182957 0%, #070d1f 100%);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 360px auto;
 }
 
 .monitor-iframe {
@@ -1370,44 +1448,36 @@ body.fx-paused .sakura-canvas {
 }
 
 .monitor-letterbox {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 6%;
-  background: #070d1f;
-  z-index: 2;
-  pointer-events: none;
+  display: none;
 }
-
-.monitor-letterbox.top { top: 0; }
-.monitor-letterbox.bottom { bottom: 0; }
 
 .monitor-controls {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 16px 18px;
-  background: #101b38;
-  border-top: 1px solid rgba(250, 246, 236, 0.14);
+  background: var(--bg-panel-solid);
+  border-top: 1px solid var(--border);
 }
 
 .ctrl-play-btn {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1.5px solid rgba(250, 246, 236, 0.35);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-panel);
   display: grid;
   place-items: center;
-  color: #faf6ec;
+  color: var(--text);
   font-size: 0.85rem;
   flex-shrink: 0;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .ctrl-play-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0b132b;
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #fffdf9;
 }
 
 .monitor-timeline-wrap {
@@ -1421,7 +1491,7 @@ body.fx-paused .sakura-canvas {
   position: relative;
   height: 7px;
   border-radius: 999px;
-  background: rgba(250, 246, 236, 0.2);
+  background: rgba(183, 137, 76, 0.22);
   cursor: pointer;
 }
 
@@ -1429,7 +1499,7 @@ body.fx-paused .sakura-canvas {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(250, 246, 236, 0.6), #faf6ec);
+  background: linear-gradient(90deg, var(--accent-rose), var(--accent));
 }
 
 .monitor-timeline-thumb {
@@ -1439,16 +1509,17 @@ body.fx-paused .sakura-canvas {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: #fffdf8;
+  background: var(--accent-rose);
+  border: 2px solid #fffdf9;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px rgba(250, 246, 236, 0.65);
+  box-shadow: 0 2px 8px rgba(74, 49, 55, 0.25);
 }
 
 .monitor-time-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: rgba(255, 228, 240, 0.72);
+  color: var(--text-muted);
 }
 
 /* Reel Breakdown below monitor */
@@ -1651,7 +1722,7 @@ body.fx-paused .sakura-canvas {
 
 .accordion-title {
   font-family: var(--font-heading);
-  font-size: 1.28rem;
+  font-size: 1.52rem;
   font-weight: 600;
 }
 
@@ -1671,13 +1742,15 @@ body.fx-paused .sakura-canvas {
 
 .accordion-item.is-open .accordion-plus {
   transform: rotate(45deg);
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #0b132b;
+  background: var(--accent-rose);
+  border-color: var(--accent-rose);
+  color: #fffdf9;
 }
 
-[data-theme="ivory"] .accordion-item.is-open .accordion-plus {
-  color: #faf6ec;
+[data-theme="evening"] .accordion-item.is-open .accordion-plus {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #26181d;
 }
 
 .accordion-content {
@@ -1725,9 +1798,8 @@ body.fx-paused .sakura-canvas {
    CONTACT SECTION
    ========================================================================== */
 .section-contact {
-  border-top: 1.5px solid var(--border);
-  background: var(--bg-elevated);
-  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  background: transparent;
 }
 
 .contact-grid {
@@ -1740,9 +1812,9 @@ body.fx-paused .sakura-canvas {
 .contact-headline {
   margin: 0 0 18px;
   font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
+  font-size: clamp(2.45rem, 4.4vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1.04;
 }
 
 .contact-desc {
@@ -1872,14 +1944,14 @@ body.fx-paused .sakura-canvas {
 }
 
 .chip.is-selected {
-  background: linear-gradient(135deg, #fffaf0, var(--accent));
+  background: linear-gradient(135deg, #c77691, #b35f7c);
   border-color: transparent;
-  color: #0b132b;
+  color: #fffdf9;
 }
 
-[data-theme="ivory"] .chip.is-selected {
-  background: #0b132b;
-  color: #faf6ec;
+[data-theme="evening"] .chip.is-selected {
+  background: var(--accent);
+  color: #26181d;
 }
 
 .inquiry-form input,
@@ -2085,17 +2157,17 @@ body.fx-paused .sakura-canvas {
   object-fit: cover;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: #070d1f;
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
 }
 
 .modal-hero-video.is-vertical {
   object-fit: contain;
-  background: radial-gradient(circle at center, #182957 0%, #070d1f 100%);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
 }
 
 .modal-hero-img.is-contain {
   object-fit: contain;
-  background: radial-gradient(circle at center, #101b38 0%, #050814 100%);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 340px auto;
   padding: 10px;
 }
 
@@ -2191,8 +2263,9 @@ body.fx-paused .sakura-canvas {
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: #070d1f;
-  color: #faf6ec;
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 420px auto;
+  background-color: var(--bg);
+  color: var(--text);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2212,6 +2285,11 @@ body.fx-paused .sakura-canvas {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(12px);
 }
 
 .lightbox-title-group {
@@ -2221,12 +2299,13 @@ body.fx-paused .sakura-canvas {
 }
 
 .lightbox-topbar .mono-label {
-  color: rgba(255, 228, 240, 0.85);
+  color: var(--text);
 }
 
 .reel-lightbox .modal-close-btn {
-  color: #faf6ec;
-  border-color: rgba(250, 246, 236, 0.35);
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-panel-solid);
 }
 
 .lightbox-stage {
@@ -2244,8 +2323,9 @@ body.fx-paused .sakura-canvas {
   max-height: 70vh;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 2px solid rgba(255, 195, 220, 0.28);
-  background: #0d070e;
+  border: 2px solid var(--border-strong);
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 360px auto;
+  box-shadow: var(--shadow-lg);
 }
 
 .lightbox-img,
@@ -2261,7 +2341,7 @@ body.fx-paused .sakura-canvas {
 .lightbox-video {
   z-index: 2;
   object-fit: contain;
-  background: #0d070e;
+  background: url("./assets/floral-wallpaper.jpg") repeat center / 360px auto;
 }
 
 .lightbox-img.is-playing {
@@ -2276,7 +2356,7 @@ body.fx-paused .sakura-canvas {
   z-index: 3;
   pointer-events: none;
   padding: 18px 24px 28px;
-  background: linear-gradient(rgba(20, 9, 18, 0.78), transparent);
+  background: linear-gradient(rgba(255, 252, 247, 0.88), transparent);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -2289,6 +2369,7 @@ body.fx-paused .sakura-canvas {
   font-size: 2rem;
   font-weight: 600;
   line-height: 1.05;
+  color: var(--text);
 }
 
 .lightbox-controls {
@@ -2297,6 +2378,11 @@ body.fx-paused .sakura-canvas {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(12px);
 }
 
 .lightbox-chapters {
@@ -2308,8 +2394,9 @@ body.fx-paused .sakura-canvas {
 .chapter-pill {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 246, 236, 0.28);
-  color: rgba(250, 246, 236, 0.78);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel-solid);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -2319,9 +2406,9 @@ body.fx-paused .sakura-canvas {
 
 .chapter-pill.is-active,
 .chapter-pill:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #0b132b;
+  border-color: var(--accent-rose);
+  background: var(--accent-rose);
+  color: #fffdf9;
 }
 
 /* Toast Notification */
@@ -2332,11 +2419,12 @@ body.fx-paused .sakura-canvas {
   z-index: 300;
   padding: 12px 20px;
   border-radius: 999px;
-  background: #faf6ec;
-  color: #0b132b;
+  background: #4a3137;
+  color: #fffdf9;
+  border: 1px solid var(--border-strong);
   font-size: 0.86rem;
-  font-weight: 700;
-  box-shadow: 0 10px 26px rgba(3, 6, 18, 0.45);
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(74, 49, 55, 0.28);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
