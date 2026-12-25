@@ -481,6 +481,68 @@
   <!-- Cute Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Syd Studio Client Concierge Chatbot -->
+  <div class="concierge-widget" id="conciergeWidget">
+    <!-- Subtle Greeting Prompt Pill -->
+    <div class="concierge-teaser" id="conciergeTeaser" role="status" hidden>
+      <button type="button" class="concierge-teaser-body" id="conciergeTeaserOpen">
+        <span class="teaser-eyebrow mono-label">❖ SYD STUDIO CONCIERGE</span>
+        <span class="teaser-text">Got a vision? Ask about services, timelines, or start a quick brief ✦</span>
+      </button>
+      <button type="button" class="concierge-teaser-close" id="conciergeTeaserClose" aria-label="Dismiss greeting">✕</button>
+    </div>
+
+    <!-- Chat Drawer Window -->
+    <section
+      class="concierge-panel"
+      id="conciergePanel"
+      aria-label="Syd Studio Client Assistant"
+      aria-hidden="true"
+    >
+      <header class="concierge-header">
+        <div class="concierge-avatar" aria-hidden="true">S</div>
+        <div class="concierge-title-wrap">
+          <h2 class="concierge-title">Syd Studio Concierge</h2>
+          <span class="concierge-status">
+            <span class="concierge-online-dot" aria-hidden="true"></span>
+            <span>Fatimah's Client Assistant · Replies Instantly</span>
+          </span>
+        </div>
+        <button type="button" class="concierge-close-btn" id="conciergeCloseBtn" aria-label="Close assistant">✕</button>
+      </header>
+
+      <div class="concierge-messages" id="conciergeMessages" aria-live="polite"></div>
+
+      <div class="concierge-quick-replies" id="conciergeQuickReplies" aria-label="Suggested questions"></div>
+
+      <form class="concierge-input-bar" id="conciergeForm" autocomplete="off">
+        <input
+          type="text"
+          id="conciergeInput"
+          placeholder="Ask about services, work, or start a brief..."
+          aria-label="Message Syd Studio Concierge"
+        />
+        <button type="submit" class="concierge-send-btn" aria-label="Send message">
+          <span>↗</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Launcher Button -->
+    <button
+      type="button"
+      class="concierge-launcher"
+      id="conciergeLauncher"
+      aria-expanded="false"
+      aria-controls="conciergePanel"
+      aria-label="Open Syd Studio Client Assistant"
+    >
+      <span class="launcher-crest" aria-hidden="true">❖</span>
+      <span class="launcher-label">Studio Assistant</span>
+      <span class="launcher-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>

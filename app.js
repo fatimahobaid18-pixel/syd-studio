@@ -1249,6 +1249,403 @@
     els.forEach((el) => io.observe(el));
   }
 
+  /* ==========================================================================
+     SYD STUDIO CLIENT CONCIERGE CHATBOT
+     Welcomes prospective clients, answers questions about Fatimah's work,
+     and runs a guided 3-step project booking flow straight to sydxstudio@gmail.com.
+     ========================================================================== */
+  function initConcierge() {
+    const launcher = $("#conciergeLauncher");
+    const panel = $("#conciergePanel");
+    const closeBtn = $("#conciergeCloseBtn");
+    const teaser = $("#conciergeTeaser");
+    const teaserOpen = $("#conciergeTeaserOpen");
+    const teaserClose = $("#conciergeTeaserClose");
+    const messagesEl = $("#conciergeMessages");
+    const quickRepliesEl = $("#conciergeQuickReplies");
+    const form = $("#conciergeForm");
+    const input = $("#conciergeInput");
+    if (!launcher || !panel || !messagesEl || !form || !input) return;
+
+    const chatState = {
+      open: false,
+      initialized: false,
+      bookingStep: null, // null | "service" | "name" | "email" | "brief"
+      draft: { service: "", name: "", email: "", brief: "" }
+    };
+
+    const DEFAULT_CHIPS = [
+      "Start a Project ✦",
+      "Services & Pricing",
+      "See Portfolio Highlights",
+      "Turnaround & Process",
+      "Contact & Socials"
+    ];
+
+    function setOpen(open) {
+      chatState.open = open;
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", String(!open));
+      launcher.setAttribute("aria-expanded", String(open));
+      if (teaser) teaser.hidden = true;
+      if (open) {
+        if (!chatState.initialized) {
+          chatState.initialized = true;
+          addBotMessage(
+            "Welcome to **Syd Studio** ❖ I'm Fatimah's Studio Concierge! Whether you're dreaming up a brand identity, custom illustration, poster design, Premiere Pro edit, or AI video—I'd love to help you explore her work or start a project.",
+            DEFAULT_CHIPS
+          );
+        }
+        setTimeout(() => input.focus(), 220);
+      }
+    }
+
+    function formatRichText(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br />");
+    }
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function setQuickChips(chips = []) {
+      if (!quickRepliesEl) return;
+      quickRepliesEl.innerHTML = chips
+        .map((c) => `<button type="button" class="quick-chip" data-text="${c.replace(/"/g, "&quot;")}">${c}</button>`)
+        .join("");
+    }
+
+    function addUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "chat-msg is-user";
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      scrollToBottom();
+    }
+
+    function addBotMessage(text, chips = [], actions = []) {
+      const div = document.createElement("div");
+      div.className = "chat-msg is-bot";
+      div.innerHTML = formatRichText(text);
+
+      if (actions.length) {
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "chat-actions";
+        actions.forEach((act) => {
+          if (act.href) {
+            const a = document.createElement("a");
+            a.className = "chat-action-btn";
+            a.href = act.href;
+            if (act.external) {
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+            }
+            a.textContent = act.label;
+            actionsWrap.appendChild(a);
+          } else {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "chat-action-btn";
+            b.textContent = act.label;
+            b.addEventListener("click", act.onClick);
+            actionsWrap.appendChild(b);
+          }
+        });
+        div.appendChild(actionsWrap);
+      }
+
+      messagesEl.appendChild(div);
+      setQuickChips(chips);
+      scrollToBottom();
+    }
+
+    function showTypingThen(fn, delay = 420) {
+      const typing = document.createElement("div");
+      typing.className = "chat-msg is-bot chat-typing";
+      typing.innerHTML = "<span></span><span></span><span></span>";
+      messagesEl.appendChild(typing);
+      scrollToBottom();
+      setTimeout(() => {
+        typing.remove();
+        fn();
+      }, delay);
+    }
+
+    function startBookingFlow() {
+      chatState.bookingStep = "service";
+      chatState.draft = { service: "", name: "", email: "", brief: "" };
+      addBotMessage(
+        "Wonderful! Let's put together a quick brief for Fatimah—it takes less than a minute.\n\n**Step 1 of 4:** Which service are you interested in?",
+        [
+          "Graphic Design",
+          "Illustration",
+          "Brand Identity & Branding",
+          "Visual Content Creation",
+          "Video Editing",
+          "AI Video Creation",
+          "Cancel"
+        ]
+      );
+    }
+
+    async function completeBookingFlow() {
+      const { service, name, email, brief } = chatState.draft;
+      chatState.bookingStep = null;
+
+      // Sync values directly into the main Contact Form too
+      const nameInput = $("#clientName");
+      const emailInput = $("#clientEmail");
+      const briefInput = $("#projectBrief");
+      if (nameInput) nameInput.value = name;
+      if (emailInput) emailInput.value = email;
+      if (briefInput) briefInput.value = brief;
+
+      const subject = encodeURIComponent(`Syd Studio Inquiry — ${service} (${name})`);
+      const body = encodeURIComponent(
+        `Hi Fatimah,\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Vision:\n${brief}\n`
+      );
+      const mailtoHref = `mailto:${DATA.profile.email}?subject=${subject}&body=${body}`;
+
+      addBotMessage(`Sending your **${service}** inquiry straight to Fatimah... ✦`, []);
+
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 9000);
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DATA.profile.email)}`, {
+          method: "POST",
+          signal: controller.signal,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            service,
+            message: brief,
+            _subject: `New Syd Studio Concierge Inquiry — ${service} (${name})`,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+        clearTimeout(tid);
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.success === "false") throw new Error("delivery fallback");
+
+        addBotMessage(
+          `Thank you, **${name}**! Your **${service}** inquiry has been sent directly to Fatimah at **${DATA.profile.email}**. Expect a personal reply within 24–48 hours! ❖`,
+          ["See Portfolio Highlights", "Contact & Socials"]
+        );
+        showToast("Inquiry sent via Studio Concierge! ✦");
+      } catch {
+        addBotMessage(
+          `Your **${service}** brief is ready, **${name}**! Tap below to send it directly from your email app (or copy **${DATA.profile.email}**), and Fatimah will reply within 24–48 hours.`,
+          ["See Portfolio Highlights", "Contact & Socials"],
+          [
+            { label: "Send via Email App ↗", href: mailtoHref },
+            {
+              label: "Copy Email",
+              onClick: async () => {
+                try {
+                  await navigator.clipboard.writeText(DATA.profile.email);
+                  showToast("Email copied ❖");
+                } catch {
+                  showToast(DATA.profile.email);
+                }
+              }
+            }
+          ]
+        );
+      }
+    }
+
+    function handleUserInput(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      addUserMessage(text);
+      input.value = "";
+
+      const lower = text.toLowerCase();
+
+      // Allow cancelling guided booking anytime
+      if (chatState.bookingStep && (lower === "cancel" || lower === "never mind" || lower === "back")) {
+        chatState.bookingStep = null;
+        showTypingThen(() =>
+          addBotMessage("No problem at all! What else can I help you explore?", DEFAULT_CHIPS)
+        );
+        return;
+      }
+
+      // Guided 4-step client booking flow
+      if (chatState.bookingStep === "service") {
+        chatState.draft.service = text;
+        chatState.bookingStep = "name";
+        showTypingThen(() =>
+          addBotMessage(
+            `Lovely choice—**${text}** is one of Fatimah's specialties!\n\n**Step 2 of 4:** What's your name?`,
+            ["Cancel"]
+          )
+        );
+        return;
+      }
+
+      if (chatState.bookingStep === "name") {
+        chatState.draft.name = text;
+        chatState.bookingStep = "email";
+        showTypingThen(() =>
+          addBotMessage(
+            `Nice to meet you, **${text}**! ✦\n\n**Step 3 of 4:** What email address should Fatimah reply to?`,
+            ["Cancel"]
+          )
+        );
+        return;
+      }
+
+      if (chatState.bookingStep === "email") {
+        if (!text.includes("@") || !text.includes(".")) {
+          showTypingThen(() =>
+            addBotMessage("Could you double-check that email address? (e.g. `name@example.com`)", ["Cancel"])
+          );
+          return;
+        }
+        chatState.draft.email = text;
+        chatState.bookingStep = "brief";
+        showTypingThen(() =>
+          addBotMessage(
+            `**Step 4 of 4:** Tell me a little about your vision, vibe, or target timeline—anything helps!`,
+            ["Cancel"]
+          )
+        );
+        return;
+      }
+
+      if (chatState.bookingStep === "brief") {
+        chatState.draft.brief = text;
+        showTypingThen(() => completeBookingFlow(), 350);
+        return;
+      }
+
+      // Intent matching for prospective clients
+      if (/(start|book|hire|order|quote|commission|work together|project|inquiry)/i.test(lower)) {
+        showTypingThen(() => startBookingFlow());
+        return;
+      }
+
+      if (/(price|pricing|cost|rate|budget|package|how much|service)/i.test(lower)) {
+        showTypingThen(() =>
+          addBotMessage(
+            "Fatimah offers 5 core creative services at **Syd Studio**:\n• **Graphic Design** (posters, brochures, packaging, social decks)\n• **Illustration** (fashion figures, garment flats, custom brand art)\n• **Brand Identity & Branding** (logos, stationery, color & type worlds)\n• **Visual Content Creation** (art-directed campaign visuals)\n• **Video Editing & AI Video** (Premiere Pro edits, Reels & YouTube Shorts)\n\nEvery quote is tailored to your scope and deliverables—want to share your idea for a quick custom estimate?",
+            ["Start a Project ✦", "Turnaround & Process", "See Portfolio Highlights"]
+          )
+        );
+        return;
+      }
+
+      if (/(portfolio|work|example|highlight|project|video|reel|brochure|poster|illustration|true beauty|dvd|brand bureau|humanity)/i.test(lower)) {
+        showTypingThen(() =>
+          addBotMessage(
+            "Here are some client favorites right on this page:\n• **True Beauty** — 9:16 AI Story Reel & YouTube Short\n• **DVD Screen Saver** — Retro motion edit in Premiere Pro\n• **The Brand Bureau** — Trifold Brochure & Luxury Business Cards\n• **Humanity × Machine** — Photoshop competition poster\n• **Modern Silhouette** — Fashion illustration & technical flats\n\nTap a shortcut below to jump right to them!",
+            ["Start a Project ✦", "Services & Pricing"],
+            [
+              {
+                label: "Browse Work ↗",
+                onClick: () => {
+                  setOpen(false);
+                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+                }
+              },
+              {
+                label: "Watch True Beauty ▶",
+                onClick: () => {
+                  setOpen(false);
+                  openShowreelLightbox(0);
+                }
+              }
+            ]
+          )
+        );
+        return;
+      }
+
+      if (/(time|turnaround|long|fast|process|how do you work|revision|tool|software)/i.test(lower)) {
+        showTypingThen(() =>
+          addBotMessage(
+            "**How working with Fatimah works:**\n1. **Vision & Mood** — You share your idea, vibe & goals\n2. **Concept & Craft** — Created using Illustrator, Photoshop, Premiere Pro, After Effects, Procreate & AI video pipelines\n3. **Refinement & Delivery** — Collaborative revisions until it feels unmistakably yours\n\n**Typical timelines:** 3–5 days for posters, illustrations, or short edits; 1–2 weeks for full brand identities or multi-scene reels.",
+            ["Start a Project ✦", "Services & Pricing", "Contact & Socials"]
+          )
+        );
+        return;
+      }
+
+      if (/(contact|email|gmail|instagram|insta|youtube|behance|linkedin|social|reach|dm)/i.test(lower)) {
+        showTypingThen(() =>
+          addBotMessage(
+            `You can reach Fatimah directly at **${DATA.profile.email}** (replies within 24–48 hours), or connect on her socials below:`,
+            ["Start a Project ✦", "Services & Pricing"],
+            [
+              { label: "Email Fatimah ↗", href: `mailto:${DATA.profile.email}` },
+              { label: "Instagram @_sydstudio", href: "https://www.instagram.com/_sydstudio/", external: true },
+              { label: "YouTube @sydstudioo", href: "https://www.youtube.com/@sydstudioo", external: true },
+              { label: "Behance", href: "https://www.behance.net/fatimahsyedah", external: true }
+            ]
+          )
+        );
+        return;
+      }
+
+      if (/(hi|hello|hey|salam|assalam|good morning|good evening)/i.test(lower)) {
+        showTypingThen(() =>
+          addBotMessage(
+            "Hello & welcome to **Syd Studio**! ❖ Looking for graphic design, branding, illustration, video editing, or an AI video? Tap a button below or tell me what you're dreaming up!",
+            DEFAULT_CHIPS
+          )
+        );
+        return;
+      }
+
+      // Friendly catch-all that guides them into starting a project
+      showTypingThen(() =>
+        addBotMessage(
+          "I'd love to make sure Fatimah sees your question! You can ask me about **services & pricing**, **portfolio work**, **turnaround & process**, or start a quick project brief right here so Fatimah can reply personally.",
+          DEFAULT_CHIPS
+        )
+      );
+    }
+
+    launcher.addEventListener("click", () => setOpen(!chatState.open));
+    closeBtn?.addEventListener("click", () => setOpen(false));
+    teaserOpen?.addEventListener("click", () => setOpen(true));
+    teaserClose?.addEventListener("click", () => {
+      if (teaser) teaser.hidden = true;
+      sessionStorage.setItem("syd-teaser-dismissed", "1");
+    });
+
+    quickRepliesEl?.addEventListener("click", (e) => {
+      const chip = e.target.closest(".quick-chip");
+      if (!chip) return;
+      handleUserInput(chip.dataset.text || chip.textContent);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleUserInput(input.value);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && chatState.open) setOpen(false);
+    });
+
+    // Show subtle inviting greeting bubble once after 3.5 seconds if not dismissed
+    if (!sessionStorage.getItem("syd-teaser-dismissed")) {
+      setTimeout(() => {
+        if (!chatState.open && teaser) teaser.hidden = false;
+      }, 3500);
+    }
+  }
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     const yearEl = $("#currentYear");
@@ -1266,6 +1663,7 @@
     initShowreelLightbox();
     initDisciplines();
     initContact();
+    initConcierge();
     initKeyboard();
     initReveal();
   });
