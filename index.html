@@ -63,6 +63,18 @@
       </nav>
 
       <div class="header-actions">
+        <div class="currency-picker-wrap" title="Select your country & local currency">
+          <select id="countrySelector" class="currency-select" aria-label="Select country and currency">
+            <option value="PK">🇵🇰 PK · PKR</option>
+            <option value="US">🇺🇸 US · USD</option>
+            <option value="GB">🇬🇧 UK · GBP</option>
+            <option value="AE">🇦🇪 UAE · AED</option>
+            <option value="SA">🇸🇦 SA · SAR</option>
+            <option value="CA">🇨🇦 CA · CAD</option>
+            <option value="AU">🇦🇺 AU · AUD</option>
+          </select>
+        </div>
+
         <button class="pill-toggle" id="fxToggle" type="button" aria-pressed="true" title="Toggle subtle gilded shimmer particles">
           <span aria-hidden="true">✦</span>
           <span id="fxLabel">Shimmer On</span>
@@ -318,12 +330,28 @@
 
           <div class="about-disciplines glass-card reveal">
             <div class="disciplines-header">
-              <span class="mono-label">SERVICES</span>
-              <span class="mono-label">05 SPECIALTIES ♥</span>
+              <span class="mono-label">SERVICES &amp; STARTING RATES</span>
+              <span class="mono-label" id="currencyRateBadge">PKR · BASE RATES</span>
             </div>
             <div class="accordion" id="disciplinesAccordion">
               <!-- Populated by app.js -->
             </div>
+          </div>
+        </div>
+
+        <!-- Curated Studio Packages (Dynamic Local Currency) -->
+        <div class="packages-block reveal" id="packages">
+          <div class="packages-header">
+            <div>
+              <span class="section-index mono-label">❖ STUDIO PACKAGES</span>
+              <h3 class="packages-title">Starting <span class="serif-italic">Investments</span></h3>
+            </div>
+            <p class="packages-note" id="pricingCurrencyNote">
+              All rates shown are starting prices converted live from PKR base rates.
+            </p>
+          </div>
+          <div class="packages-grid" id="packagesGrid">
+            <!-- Populated by app.js -->
           </div>
         </div>
       </div>
@@ -370,6 +398,7 @@
                   <button type="button" class="chip" data-value="Visual Content Creation">Visual Content Creation</button>
                   <button type="button" class="chip" data-value="AI Video Creation">AI Video Creation</button>
                 </div>
+                <span class="service-estimate-hint mono-label" id="formPriceHint">Starting from Rs. 8,000</span>
               </div>
 
               <div class="form-row">

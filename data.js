@@ -219,6 +219,7 @@ window.PORTFOLIO_DATA = {
     {
       number: "01",
       title: "Graphic Design",
+      startingPKR: 8000,
       summary: "Bold, memorable print and digital design—from posters and packaging to social campaigns with personality.",
       deliverables: [
         "Poster Series & Print Collateral",
@@ -230,6 +231,7 @@ window.PORTFOLIO_DATA = {
     {
       number: "02",
       title: "Illustration",
+      startingPKR: 10000,
       summary: "Expressive, custom-crafted illustrations and charming visual elements that give your brand an unmistakable signature.",
       deliverables: [
         "Custom Editorial & Brand Illustrations",
@@ -241,6 +243,7 @@ window.PORTFOLIO_DATA = {
     {
       number: "03",
       title: "Brand Identity & Branding",
+      startingPKR: 25000,
       summary: "Cohesive, heartfelt brand worlds built from the ground up so your audience instantly recognizes and remembers you.",
       deliverables: [
         "Logo Suite & Wordmark Design",
@@ -252,6 +255,7 @@ window.PORTFOLIO_DATA = {
     {
       number: "04",
       title: "Visual Content Creation",
+      startingPKR: 12000,
       summary: "Eye-catching campaign imagery, art direction, and curated digital visuals designed to stop the scroll.",
       deliverables: [
         "Campaign Key Visuals & Lookbooks",
@@ -263,12 +267,61 @@ window.PORTFOLIO_DATA = {
     {
       number: "05",
       title: "AI Video Creation",
-      summary: "Imaginative AI-powered reels, YouTube Shorts, and visual stories blending generative motion with intentional editing.",
+      startingPKR: 15000,
+      summary: "Imaginative AI-powered reels, YouTube Shorts, and Premiere Pro video edits blending motion with intentional storytelling.",
       deliverables: [
         "AI Reels & YouTube Shorts",
         "Brand Mood Films & Teasers",
         "Animated Story Shorts & Visualizers",
         "Premiere Pro Editing & Sound Design"
+      ]
+    }
+  ],
+
+  packages: [
+    {
+      id: "visual-spark",
+      tier: "PACKAGE I",
+      title: "Visual Spark",
+      service: "Graphic Design",
+      startingPKR: 8000,
+      featured: false,
+      summary: "Ideal for a standout poster, custom fashion illustration, or curated social launch visual.",
+      includes: [
+        "1 bespoke design or illustration concept",
+        "High-resolution print & web files",
+        "2 thoughtful revision rounds",
+        "3–5 day typical turnaround"
+      ]
+    },
+    {
+      id: "signature-brand",
+      tier: "PACKAGE II · MOST POPULAR",
+      title: "Signature Brand Suite",
+      service: "Brand Identity & Branding",
+      startingPKR: 25000,
+      featured: true,
+      summary: "Complete brand world crafted from scratch—logo suite, typography, palette & print mockups.",
+      includes: [
+        "Primary logo, monogram & color palette",
+        "Business card & trifold/stationery design",
+        "Photorealistic 3D studio mockups",
+        "Mini brand guidelines PDF"
+      ]
+    },
+    {
+      id: "motion-reel-studio",
+      tier: "PACKAGE III",
+      title: "Reel & AI Motion Production",
+      service: "AI Video Creation",
+      startingPKR: 15000,
+      featured: false,
+      summary: "Scroll-stopping 9:16 YouTube Short, Instagram Reel, or Premiere Pro motion edit.",
+      includes: [
+        "Concept storyboard & visual direction",
+        "AI scene synthesis or Premiere Pro edit",
+        "Rhythmic transitions & sound balancing",
+        "HD / 4K ready-to-post export"
       ]
     }
   ]

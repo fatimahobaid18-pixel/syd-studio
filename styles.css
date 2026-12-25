@@ -501,6 +501,39 @@ body.fx-paused .sakura-canvas {
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+.currency-picker-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.currency-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 26px 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-family: var(--font-crest);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b7894c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.currency-select:hover,
+.currency-select:focus {
+  outline: none;
+  border-color: var(--accent-rose);
+  background-color: var(--bg-panel-solid);
+}
+
 .pill-toggle:hover {
   border-color: var(--accent);
   color: var(--text);
@@ -1740,6 +1773,175 @@ body.fx-paused .sakura-canvas {
   display: flex;
   align-items: baseline;
   gap: 14px;
+  flex-wrap: wrap;
+}
+
+.accordion-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.service-price-tag {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Studio Packages Block (Matches Regency Parlor Glass Cards) */
+.packages-block {
+  margin-top: 42px;
+}
+
+.packages-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.packages-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.packages-note {
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-top: 1.5px solid var(--border-strong);
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 0 0 4px rgba(183, 137, 76, 0.04), var(--shadow-sm);
+  transition: transform 0.3s var(--ease-out), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.package-card.is-featured {
+  border-color: var(--accent-rose);
+  box-shadow: inset 0 0 0 4px rgba(199, 118, 145, 0.08), var(--shadow-lg);
+}
+
+.package-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-rose);
+}
+
+.package-tier {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.package-name {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.package-price-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  margin-bottom: 12px;
+  border-top: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.package-starting-label {
+  font-family: var(--font-crest);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.package-price-value {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--accent-rose);
+}
+
+.package-summary {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.package-list {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.package-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.87rem;
+  color: var(--text);
+}
+
+.package-list li::before {
+  content: "❖";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.package-cta {
+  width: 100%;
+}
+
+.service-estimate-hint {
+  margin-top: 2px;
+  color: var(--accent-rose);
+  font-size: 0.66rem;
+}
+
+@media (max-width: 1020px) {
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .accordion-num {
@@ -2489,9 +2691,11 @@ body.fx-paused .sakura-canvas {
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  pointer-events: none;
 }
 
 .concierge-launcher {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -2533,6 +2737,7 @@ body.fx-paused .sakura-canvas {
 }
 
 .concierge-teaser {
+  pointer-events: auto;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -2582,6 +2787,9 @@ body.fx-paused .sakura-canvas {
 
 /* Chat Drawer Panel */
 .concierge-panel {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
   width: min(390px, calc(100vw - 32px));
   height: min(560px, calc(100vh - 120px));
   display: flex;
@@ -2945,6 +3153,13 @@ body.fx-paused .sakura-canvas {
 
   .pill-toggle {
     padding: 6px 10px;
+  }
+
+  .currency-select {
+    max-width: 108px;
+    padding: 6px 22px 6px 9px;
+    font-size: 0.6rem;
+    text-overflow: ellipsis;
   }
 
   .hero-metrics {

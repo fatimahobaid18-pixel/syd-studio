@@ -1017,6 +1017,504 @@
     }
   }
 
+  /* ==========================================================================
+     LOCALIZED PRICING & CURRENCY CONVERSION ENGINE (Base Currency: PKR)
+     - Auto-detects customer country via IP geolocation + browser locale/timezone
+     - Converts live from base PKR prices via reliable exchange-rate APIs
+     - Strictly falls back to PKR (Rs.) if conversion fails
+     ========================================================================== */
+  const PRIORITY_COUNTRIES = [
+    { code: "PK", flag: "🇵🇰", name: "Pakistan", currency: "PKR" },
+    { code: "US", flag: "🇺🇸", name: "United States", currency: "USD" },
+    { code: "GB", flag: "🇬🇧", name: "United Kingdom", currency: "GBP" },
+    { code: "AE", flag: "🇦🇪", name: "UAE", currency: "AED" },
+    { code: "SA", flag: "🇸🇦", name: "Saudi Arabia", currency: "SAR" },
+    { code: "CA", flag: "🇨🇦", name: "Canada", currency: "CAD" },
+    { code: "AU", flag: "🇦🇺", name: "Australia", currency: "AUD" },
+    { code: "DE", flag: "🇩🇪", name: "Germany", currency: "EUR" },
+    { code: "FR", flag: "🇫🇷", name: "France", currency: "EUR" },
+    { code: "IT", flag: "🇮🇹", name: "Italy", currency: "EUR" },
+    { code: "ES", flag: "🇪🇸", name: "Spain", currency: "EUR" },
+    { code: "NL", flag: "🇳🇱", name: "Netherlands", currency: "EUR" },
+    { code: "IE", flag: "🇮🇪", name: "Ireland", currency: "EUR" },
+    { code: "IN", flag: "🇮🇳", name: "India", currency: "INR" },
+    { code: "QA", flag: "🇶🇦", name: "Qatar", currency: "QAR" },
+    { code: "KW", flag: "🇰🇼", name: "Kuwait", currency: "KWD" },
+    { code: "BH", flag: "🇧🇭", name: "Bahrain", currency: "BHD" },
+    { code: "OM", flag: "🇴🇲", name: "Oman", currency: "OMR" },
+    { code: "SG", flag: "🇸🇬", name: "Singapore", currency: "SGD" },
+    { code: "MY", flag: "🇲🇾", name: "Malaysia", currency: "MYR" },
+    { code: "TR", flag: "🇹🇷", name: "Turkey", currency: "TRY" },
+    { code: "JP", flag: "🇯🇵", name: "Japan", currency: "JPY" },
+    { code: "KR", flag: "🇰🇷", name: "South Korea", currency: "KRW" },
+    { code: "CH", flag: "🇨🇭", name: "Switzerland", currency: "CHF" },
+    { code: "SE", flag: "🇸🇪", name: "Sweden", currency: "SEK" },
+    { code: "NO", flag: "🇳🇴", name: "Norway", currency: "NOK" },
+    { code: "DK", flag: "🇩🇰", name: "Denmark", currency: "DKK" },
+    { code: "NZ", flag: "🇳🇿", name: "New Zealand", currency: "NZD" },
+    { code: "ZA", flag: "🇿🇦", name: "South Africa", currency: "ZAR" },
+    { code: "BR", flag: "🇧🇷", name: "Brazil", currency: "BRL" },
+    { code: "MX", flag: "🇲🇽", name: "Mexico", currency: "MXN" },
+    { code: "PH", flag: "🇵🇭", name: "Philippines", currency: "PHP" },
+    { code: "ID", flag: "🇮🇩", name: "Indonesia", currency: "IDR" },
+    { code: "BD", flag: "🇧🇩", name: "Bangladesh", currency: "BDT" }
+  ];
+
+  // ISO 3166-1 alpha-2 country -> official ISO 4217 currency code
+  const COUNTRY_TO_CURRENCY = {
+    PK: "PKR", US: "USD", GB: "GBP", AE: "AED", SA: "SAR", CA: "CAD", AU: "AUD",
+    AT: "EUR", BE: "EUR", CY: "EUR", EE: "EUR", FI: "EUR", FR: "EUR", DE: "EUR",
+    GR: "EUR", HR: "EUR", IE: "EUR", IT: "EUR", LV: "EUR", LT: "EUR", LU: "EUR",
+    MT: "EUR", NL: "EUR", PT: "EUR", SK: "EUR", SI: "EUR", ES: "EUR",
+    AD: "EUR", MC: "EUR", SM: "EUR", VA: "EUR", ME: "EUR", XK: "EUR",
+    IN: "INR", BD: "BDT", LK: "LKR", NP: "NPR", AF: "AFN", MV: "MVR", BT: "BTN",
+    QA: "QAR", KW: "KWD", BH: "BHD", OM: "OMR", JO: "JOD", LB: "LBP", EG: "EGP",
+    MA: "MAD", TN: "TND", DZ: "DZD", IQ: "IQD", TR: "TRY", IL: "ILS", YE: "YER",
+    SG: "SGD", MY: "MYR", ID: "IDR", TH: "THB", PH: "PHP", VN: "VND", BN: "BND",
+    KH: "KHR", LA: "LAK", MM: "MMK", CN: "CNY", HK: "HKD", TW: "TWD", MO: "MOP",
+    JP: "JPY", KR: "KRW", MN: "MNT", KZ: "KZT", UZ: "UZS", AZ: "AZN", GE: "GEL",
+    CH: "CHF", LI: "CHF", SE: "SEK", NO: "NOK", DK: "DKK", IS: "ISK", PL: "PLN",
+    CZ: "CZK", HU: "HUF", RO: "RON", BG: "BGN", RS: "RSD", UA: "UAH", AL: "ALL",
+    BA: "BAM", MK: "MKD", MD: "MDL", RU: "RUB", BY: "BYN",
+    NZ: "NZD", FJ: "FJD", PG: "PGK",
+    MX: "MXN", BR: "BRL", AR: "ARS", CL: "CLP", CO: "COP", PE: "PEN", UY: "UYU",
+    PY: "PYG", BO: "BOB", EC: "USD", PA: "USD", CR: "CRC", DO: "DOP", GT: "GTQ",
+    JM: "JMD", TT: "TTD", BS: "BSD", BB: "BBD",
+    ZA: "ZAR", NG: "NGN", KE: "KES", GH: "GHS", TZ: "TZS", UG: "UGX", ET: "ETB",
+    RW: "RWF", MU: "MUR", BW: "BWP", NA: "NAD", ZM: "ZMW"
+  };
+
+  const TZ_TO_COUNTRY = {
+    "Asia/Karachi": "PK",
+    "Asia/Dubai": "AE",
+    "Asia/Riyadh": "SA",
+    "Europe/London": "GB",
+    "America/New_York": "US",
+    "America/Chicago": "US",
+    "America/Denver": "US",
+    "America/Los_Angeles": "US",
+    "America/Phoenix": "US",
+    "America/Toronto": "CA",
+    "America/Vancouver": "CA",
+    "America/Montreal": "CA",
+    "Australia/Sydney": "AU",
+    "Australia/Melbourne": "AU",
+    "Australia/Brisbane": "AU",
+    "Australia/Perth": "AU",
+    "Asia/Kolkata": "IN",
+    "Asia/Calcutta": "IN",
+    "Asia/Qatar": "QA",
+    "Asia/Kuwait": "KW",
+    "Asia/Bahrain": "BH",
+    "Asia/Muscat": "OM",
+    "Asia/Singapore": "SG",
+    "Asia/Kuala_Lumpur": "MY",
+    "Asia/Tokyo": "JP",
+    "Asia/Seoul": "KR",
+    "Europe/Berlin": "DE",
+    "Europe/Paris": "FR",
+    "Europe/Rome": "IT",
+    "Europe/Madrid": "ES",
+    "Europe/Amsterdam": "NL",
+    "Europe/Dublin": "IE",
+    "Europe/Zurich": "CH",
+    "Europe/Istanbul": "TR",
+    "Pacific/Auckland": "NZ"
+  };
+
+  const pricingState = {
+    countryCode: "PK",
+    countryName: "Pakistan",
+    currency: "PKR",
+    rates: null, // map of currencyCode -> rate from 1 PKR
+    conversionActive: false,
+    fallbackReason: false,
+    lastUpdated: null
+  };
+
+  function countryCodeToFlag(code) {
+    if (!code || code.length !== 2) return "🌍";
+    const base = 127397;
+    return String.fromCodePoint(...code.toUpperCase().split("").map((c) => base + c.charCodeAt(0)));
+  }
+
+  function getCountryName(code) {
+    const found = PRIORITY_COUNTRIES.find((c) => c.code === code);
+    if (found) return found.name;
+    try {
+      if (typeof Intl !== "undefined" && Intl.DisplayNames) {
+        const dn = new Intl.DisplayNames(["en"], { type: "region" });
+        return dn.of(code) || code;
+      }
+    } catch {}
+    return code;
+  }
+
+  function resolveCurrencyForCountry(countryCode, apiCurrency) {
+    const upper = (countryCode || "").toUpperCase();
+    if (COUNTRY_TO_CURRENCY[upper]) return COUNTRY_TO_CURRENCY[upper];
+    if (apiCurrency && /^[A-Z]{3}$/.test(apiCurrency)) return apiCurrency;
+    return "PKR";
+  }
+
+  function formatPKR(amount) {
+    const rounded = Math.round(amount);
+    return `Rs. ${rounded.toLocaleString("en-PK")}`;
+  }
+
+  function formatFromPKR(pkrAmount) {
+    const curr = pricingState.currency;
+    // Always fall back to exact PKR base price if PKR selected or live conversion unavailable
+    if (curr === "PKR" || !pricingState.rates || typeof pricingState.rates[curr] !== "number") {
+      return {
+        formatted: formatPKR(pkrAmount),
+        currency: "PKR",
+        isFallback: curr !== "PKR"
+      };
+    }
+
+    const converted = pkrAmount * pricingState.rates[curr];
+    const zeroDecimal = ["JPY", "KRW", "VND", "IDR", "CLP", "PYG", "UGX", "RWF"].includes(curr);
+    const threeDecimal = ["KWD", "BHD", "OMR", "JOD", "TND"].includes(curr);
+    const decimals = zeroDecimal ? 0 : threeDecimal ? 3 : 2;
+
+    try {
+      // en-US renders crisp distinct symbols: $, £, CA$, A$, €, ¥, ₹, etc.
+      const locale =
+        curr === "GBP" ? "en-GB" :
+        curr === "EUR" ? "en-IE" :
+        "en-US";
+
+      const displayStyle = ["AED", "SAR", "QAR", "KWD", "BHD", "OMR", "CHF", "SEK", "NOK", "DKK"].includes(curr)
+        ? "code"
+        : "symbol";
+
+      const nf = new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: curr,
+        currencyDisplay: displayStyle,
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+
+      return {
+        formatted: nf.format(converted),
+        currency: curr,
+        isFallback: false
+      };
+    } catch {
+      return {
+        formatted: formatPKR(pkrAmount),
+        currency: "PKR",
+        isFallback: true
+      };
+    }
+  }
+
+  function formatStartingLabel(pkrAmount) {
+    const { formatted } = formatFromPKR(pkrAmount);
+    return `Starting from ${formatted}`;
+  }
+
+  function getServicePKR(serviceName) {
+    const lower = (serviceName || "").toLowerCase();
+    const match = DATA.disciplines.find(
+      (d) =>
+        d.title.toLowerCase() === lower ||
+        (lower.includes("video") && d.title.toLowerCase().includes("video")) ||
+        (lower.includes("brand") && d.title.toLowerCase().includes("brand")) ||
+        (lower.includes("illust") && d.title.toLowerCase().includes("illust")) ||
+        (lower.includes("visual") && d.title.toLowerCase().includes("visual")) ||
+        (lower.includes("graphic") && d.title.toLowerCase().includes("graphic"))
+    );
+    return match ? match.startingPKR : 8000;
+  }
+
+  function populateCountrySelector() {
+    const sel = $("#countrySelector");
+    if (!sel) return;
+
+    const list = [...PRIORITY_COUNTRIES];
+    if (!list.some((c) => c.code === pricingState.countryCode)) {
+      list.unshift({
+        code: pricingState.countryCode,
+        flag: countryCodeToFlag(pricingState.countryCode),
+        name: pricingState.countryName,
+        currency: pricingState.currency
+      });
+    }
+
+    sel.innerHTML = list
+      .map(
+        (c) =>
+          `<option value="${c.code}">${c.flag} ${c.name} (${c.currency === "PKR" ? "Rs." : c.currency})</option>`
+      )
+      .join("");
+    sel.value = pricingState.countryCode;
+  }
+
+  function updateFormPriceHint() {
+    const hint = $("#formPriceHint");
+    const chipGroup = $("#serviceChips");
+    if (!hint || !chipGroup) return;
+    const activeService = $(".chip.is-selected", chipGroup)?.dataset.value || "Graphic Design";
+    const basePKR = getServicePKR(activeService);
+    const { formatted, isFallback } = formatFromPKR(basePKR);
+    hint.textContent = isFallback
+      ? `Starting from ${formatted} (PKR base rate)`
+      : `Starting from ${formatted}`;
+  }
+
+  function renderPackages() {
+    const grid = $("#packagesGrid");
+    if (!grid || !DATA.packages) return;
+
+    grid.innerHTML = DATA.packages
+      .map((pkg) => {
+        const { formatted } = formatFromPKR(pkg.startingPKR);
+        return `
+          <article class="package-card ${pkg.featured ? "is-featured" : ""}">
+            <span class="package-tier mono-label">${pkg.tier}</span>
+            <h4 class="package-name">${pkg.title}</h4>
+            <div class="package-price-row">
+              <span class="package-starting-label">Starting From</span>
+              <span class="package-price-value">${formatted}</span>
+            </div>
+            <p class="package-summary">${pkg.summary}</p>
+            <ul class="package-list">
+              ${pkg.includes.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+            <button type="button" class="btn ${pkg.featured ? "btn-primary" : "btn-outline"} btn-sm package-cta" data-service="${pkg.service}" data-package="${pkg.title}">
+              Inquire About ${pkg.title} ✦
+            </button>
+          </article>
+        `;
+      })
+      .join("");
+
+    $$(".package-cta", grid).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const svc = btn.dataset.service;
+        const pkgName = btn.dataset.package;
+        const chipGroup = $("#serviceChips");
+        if (chipGroup) {
+          $$(".chip", chipGroup).forEach((c) => {
+            c.classList.toggle("is-selected", c.dataset.value === svc);
+          });
+          updateFormPriceHint();
+        }
+        const briefEl = $("#projectBrief");
+        if (briefEl && !briefEl.value.trim()) {
+          briefEl.value = `Hi Fatimah! I'm interested in the ${pkgName} package (${svc}). Here's my vision: `;
+        }
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => briefEl?.focus(), 550);
+      });
+    });
+  }
+
+  function refreshAllPricingUI() {
+    // 1. Update Disciplines Accordion price badges
+    $$("#disciplinesAccordion .service-price-tag").forEach((tag) => {
+      const pkr = Number(tag.dataset.pkr || 0);
+      if (pkr > 0) tag.textContent = formatStartingLabel(pkr);
+    });
+
+    // 2. Update Packages Grid
+    renderPackages();
+
+    // 3. Update Contact Form estimate hint
+    updateFormPriceHint();
+
+    // 4. Update currency badge & transparent starting-price note
+    const badge = $("#currencyRateBadge");
+    const note = $("#pricingCurrencyNote");
+    const sample = formatFromPKR(8000);
+
+    if (sample.isFallback) {
+      if (badge) badge.textContent = "PKR (RS.) · BASE RATES";
+      if (note) {
+        note.textContent =
+          "Live exchange conversion is temporarily unavailable—displaying exact base starting prices in PKR (Rs.).";
+      }
+    } else if (pricingState.currency === "PKR") {
+      if (badge) badge.textContent = "🇵🇰 PAKISTAN · PKR (RS.)";
+      if (note) {
+        note.textContent = "All prices shown are starting prices in PKR (Rs.). Select any country above to convert live.";
+      }
+    } else {
+      const flag = countryCodeToFlag(pricingState.countryCode);
+      if (badge) badge.textContent = `${flag} ${pricingState.countryCode} · ${pricingState.currency} LIVE`;
+      if (note) {
+        note.textContent = `All prices are starting prices converted live from PKR base rates to ${pricingState.countryName} (${pricingState.currency}).`;
+      }
+    }
+  }
+
+  async function fetchLiveExchangeRates() {
+    // Check 6-hour session cache first
+    try {
+      const cached = JSON.parse(sessionStorage.getItem("syd-fx-rates-pkr") || "null");
+      if (cached && cached.rates && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
+        pricingState.rates = cached.rates;
+        pricingState.lastUpdated = cached.ts;
+        return true;
+      }
+    } catch {}
+
+    const endpoints = [
+      "https://open.er-api.com/v6/latest/PKR",
+      "https://api.exchangerate-api.com/v4/latest/PKR"
+    ];
+
+    for (const url of endpoints) {
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(tid);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const rates = json?.rates;
+        if (rates && typeof rates.USD === "number" && typeof rates.GBP === "number") {
+          pricingState.rates = rates;
+          pricingState.lastUpdated = Date.now();
+          try {
+            sessionStorage.setItem("syd-fx-rates-pkr", JSON.stringify({ rates, ts: pricingState.lastUpdated }));
+          } catch {}
+          return true;
+        }
+      } catch {
+        // Try next endpoint
+      }
+    }
+
+    // Strict fallback to PKR if all exchange APIs fail
+    pricingState.rates = null;
+    pricingState.fallbackReason = true;
+    return false;
+  }
+
+  function detectCountryFromBrowser() {
+    // 1. Timezone hint (very accurate on laptops & phones)
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && TZ_TO_COUNTRY[tz]) return TZ_TO_COUNTRY[tz];
+    } catch {}
+
+    // 2. Browser locale region subtag (e.g. en-GB, en-US, ur-PK, ar-AE)
+    const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+    for (const lang of langs) {
+      const match = lang.match(/[-_]([A-Za-z]{2})\b/);
+      if (match) {
+        const cc = match[1].toUpperCase();
+        if (COUNTRY_TO_CURRENCY[cc]) return cc;
+      }
+    }
+    return "PK";
+  }
+
+  async function detectCountryFromIP() {
+    const geoEndpoints = [
+      {
+        url: "https://api.country.is/",
+        parse: (d) => ({ code: d?.country, name: null, currency: null })
+      },
+      {
+        url: "https://ipwho.is/",
+        parse: (d) => ({
+          code: d?.success !== false ? d?.country_code : null,
+          name: d?.country,
+          currency: d?.currency?.code
+        })
+      }
+    ];
+
+    for (const ep of geoEndpoints) {
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 4200);
+        const res = await fetch(ep.url, { signal: controller.signal });
+        clearTimeout(tid);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const parsed = ep.parse(json);
+        if (parsed.code && /^[A-Za-z]{2}$/.test(parsed.code)) {
+          return {
+            code: parsed.code.toUpperCase(),
+            name: parsed.name || getCountryName(parsed.code.toUpperCase()),
+            currency: parsed.currency
+          };
+        }
+      } catch {
+        // Fallback to next provider / browser locale
+      }
+    }
+    return null;
+  }
+
+  async function setCountryAndCurrency(countryCode, { manual = false, apiName = null, apiCurrency = null } = {}) {
+    const cc = (countryCode || "PK").toUpperCase();
+    pricingState.countryCode = cc;
+    pricingState.countryName = apiName || getCountryName(cc);
+    pricingState.currency = resolveCurrencyForCountry(cc, apiCurrency);
+
+    if (manual) {
+      localStorage.setItem("syd-country", cc);
+    }
+
+    populateCountrySelector();
+
+    if (pricingState.currency !== "PKR" && !pricingState.rates) {
+      await fetchLiveExchangeRates();
+    }
+
+    refreshAllPricingUI();
+  }
+
+  async function initLocalizationAndPricing() {
+    const sel = $("#countrySelector");
+    if (sel) {
+      sel.addEventListener("change", async () => {
+        await setCountryAndCurrency(sel.value, { manual: true });
+        const sample = formatFromPKR(8000);
+        if (sample.isFallback) {
+          showToast("Live rates unavailable—showing base PKR (Rs.) prices");
+        } else {
+          showToast(`Showing starting prices in ${pricingState.currency} ❖`);
+        }
+      });
+    }
+
+    // Immediate initial render with saved choice or browser locale while async IP + FX resolve
+    const savedCountry = localStorage.getItem("syd-country");
+    const initialCountry = savedCountry || detectCountryFromBrowser();
+    pricingState.countryCode = initialCountry;
+    pricingState.countryName = getCountryName(initialCountry);
+    pricingState.currency = resolveCurrencyForCountry(initialCountry);
+    populateCountrySelector();
+    refreshAllPricingUI();
+
+    // Fetch live exchange rates + IP geolocation in parallel (if user hasn't manually overridden)
+    const [ratesOk, ipGeo] = await Promise.all([
+      fetchLiveExchangeRates(),
+      savedCountry ? Promise.resolve(null) : detectCountryFromIP()
+    ]);
+
+    if (ipGeo && !localStorage.getItem("syd-country")) {
+      pricingState.countryCode = ipGeo.code;
+      pricingState.countryName = ipGeo.name;
+      pricingState.currency = resolveCurrencyForCountry(ipGeo.code, ipGeo.currency);
+      populateCountrySelector();
+    }
+
+    if (!ratesOk && pricingState.currency !== "PKR") {
+      pricingState.fallbackReason = true;
+    }
+
+    refreshAllPricingUI();
+  }
+
   /* ---------- Disciplines Accordion ---------- */
   function initDisciplines() {
     const wrap = $("#disciplinesAccordion");
@@ -1031,7 +1529,10 @@
                 <span class="accordion-num">${d.number}</span>
                 <span class="accordion-title">${d.title}</span>
               </span>
-              <span class="accordion-plus" aria-hidden="true">+</span>
+              <span class="accordion-right">
+                <span class="service-price-tag" data-pkr="${d.startingPKR}">${formatStartingLabel(d.startingPKR)}</span>
+                <span class="accordion-plus" aria-hidden="true">+</span>
+              </span>
             </button>
             <div class="accordion-content" style="${i === 0 ? "max-height:360px" : ""}">
               <div class="accordion-inner">
@@ -1105,6 +1606,7 @@
         if (!chip) return;
         $$(".chip", chipGroup).forEach((c) => c.classList.remove("is-selected"));
         chip.classList.add("is-selected");
+        updateFormPriceHint();
       });
     }
 
@@ -1306,6 +1808,7 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
         .replace(/\n/g, "<br />");
     }
 
@@ -1483,9 +1986,10 @@
       if (chatState.bookingStep === "service") {
         chatState.draft.service = text;
         chatState.bookingStep = "name";
+        const estimate = formatStartingLabel(getServicePKR(text));
         showTypingThen(() =>
           addBotMessage(
-            `Lovely choice—**${text}** is one of Fatimah's specialties!\n\n**Step 2 of 4:** What's your name?`,
+            `Lovely choice—**${text}** (${estimate}) is one of Fatimah's specialties!\n\n**Step 2 of 4:** What's your name?`,
             ["Cancel"]
           )
         );
@@ -1534,13 +2038,65 @@
         return;
       }
 
-      if (/(price|pricing|cost|rate|budget|package|how much|service)/i.test(lower)) {
-        showTypingThen(() =>
+      // Let clients switch currency directly inside chat (e.g. "prices in GBP", "USD", "UAE")
+      const chatCountryMatch =
+        /\b(usd|united states|america|usa)\b/i.test(lower) ? "US" :
+        /\b(gbp|uk|united kingdom|britain|pound|pounds)\b/i.test(lower) ? "GB" :
+        /\b(aed|uae|dubai|emirates|dirham)\b/i.test(lower) ? "AE" :
+        /\b(sar|saudi|riyadh|riyal)\b/i.test(lower) ? "SA" :
+        /\b(cad|canada|canadian)\b/i.test(lower) ? "CA" :
+        /\b(aud|australia|australian)\b/i.test(lower) ? "AU" :
+        /\b(pkr|pakistan|rupees|rs)\b/i.test(lower) ? "PK" :
+        /\b(eur|euro|europe|germany|france)\b/i.test(lower) ? "DE" :
+        /\b(inr|india)\b/i.test(lower) ? "IN" : null;
+
+      if (chatCountryMatch && /(price|pricing|cost|rate|budget|package|how much|currency|in |convert)/i.test(lower)) {
+        showTypingThen(async () => {
+          await setCountryAndCurrency(chatCountryMatch, { manual: true });
+          const sample = formatFromPKR(8000);
+          const serviceLines = DATA.disciplines
+            .map((d) => `• **${d.title}** — ${formatStartingLabel(d.startingPKR)}`)
+            .join("\n");
+          const pkgLines = (DATA.packages || [])
+            .map((p) => `• **${p.title}** — ${formatStartingLabel(p.startingPKR)}`)
+            .join("\n");
+          const note = sample.isFallback
+            ? "Live conversion is currently unavailable, so I'm showing exact base starting prices in **PKR (Rs.)**."
+            : `Updated to **${pricingState.countryName} (${pricingState.currency})** using live exchange rates from PKR base prices!`;
           addBotMessage(
-            "Fatimah offers 5 core creative services at **Syd Studio**:\n• **Graphic Design** (posters, brochures, packaging, social decks)\n• **Illustration** (fashion figures, garment flats, custom brand art)\n• **Brand Identity & Branding** (logos, stationery, color & type worlds)\n• **Visual Content Creation** (art-directed campaign visuals)\n• **Video Editing & AI Video** (Premiere Pro edits, Reels & YouTube Shorts)\n\nEvery quote is tailored to your scope and deliverables—want to share your idea for a quick custom estimate?",
+            `${note}\n\n**Services (Starting Prices):**\n${serviceLines}\n\n**Packages (Starting Prices):**\n${pkgLines}\n\nFinal quotes are tailored to your scope—would you like to start a quick brief?`,
             ["Start a Project ✦", "Turnaround & Process", "See Portfolio Highlights"]
-          )
-        );
+          );
+        });
+        return;
+      }
+
+      if (/(price|pricing|cost|rate|budget|package|how much|service)/i.test(lower)) {
+        showTypingThen(() => {
+          const sample = formatFromPKR(8000);
+          const currLabel = sample.isFallback
+            ? "PKR (Rs. base rates)"
+            : `${pricingState.countryName} (${pricingState.currency})`;
+          const serviceLines = DATA.disciplines
+            .map((d) => `• **${d.title}** — ${formatStartingLabel(d.startingPKR)}`)
+            .join("\n");
+          const pkgLines = (DATA.packages || [])
+            .map((p) => `• **${p.title}** — ${formatStartingLabel(p.startingPKR)}`)
+            .join("\n");
+          addBotMessage(
+            `Here are Fatimah's **starting prices** displayed for **${currLabel}** *(converted live from PKR base rates)*:\n\n**Services:**\n${serviceLines}\n\n**Packages:**\n${pkgLines}\n\nYou can switch your country anytime using the top currency selector (or just ask me *"prices in USD / GBP / AED / PKR"*). Ready for a custom quote?`,
+            ["Start a Project ✦", "Prices in USD", "Prices in GBP", "Prices in AED"],
+            [
+              {
+                label: "View Packages ↗",
+                onClick: () => {
+                  setOpen(false);
+                  document.getElementById("packages")?.scrollIntoView({ behavior: "smooth" });
+                }
+              }
+            ]
+          );
+        });
         return;
       }
 
@@ -1663,6 +2219,7 @@
     initShowreelLightbox();
     initDisciplines();
     initContact();
+    initLocalizationAndPricing();
     initConcierge();
     initKeyboard();
     initReveal();
